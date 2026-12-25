@@ -149,3 +149,213 @@
 **Décision.** Conserver le code autonome et le verrou uv. Les OOF et les plis demeurent privés et exclus de Git.
 
 **Prochaine expérience.** Relire le journal avant toute reprise, vérifier les nouvelles tentatives et l’historique de soumission.
+
+## 2026-12-25T16:06:35+00:00 — EXP346 — Résultat public v3 et position
+
+**Constat.** Le 25 décembre à 16 h 04 UTC, 0,69, rang affiché 3 238 sur 3 874 équipes, 625 équipes affichées à 0,69, médiane 0,70. Référence 60452877. Écart sur CV +0,04439, contre +0,03408 pour v2 et +0,03110 pour v1. Quota consommé 3/3.
+
+**Interprétation.** Le rang public dépend du sous-échantillon et de la précision du classement. Trois valeurs arrondies ne suffisent pas à estimer les deux composantes ni la performance privée.
+
+**Décision.** Conserver le mélange comme référence. Sélection finale inchangée. Aucun réglage guidé par le rang. Les trois exécutions privées CPU, Internet coupé, ont pris 6,41 s, 6,72 s et 12,46 s de calcul pour les six lignes visibles selon les journaux Kaggle.
+
+**Prochaine expérience.** Contrôler le transfert à un suivi moins régulier et le coût de la sélection de représentation.
+
+## 2026-12-25T16:06:35+00:00 — EXP351–354 — Sensibilité au calendrier et à la sélection
+
+**Constat.** Retirer la moitié des jours après J0 donne 0,63418 pour Student, 0,63750 pour CatBoost et 0,64232 pour leur combinaison. Sélection conjointe dans 3 sous-plis, 20 configurations dont des extrémités redondantes, 1 500 évaluations internes. C externe 0,64434 ± 0,00139, gain +0,00321 sur EXP334, 4 répétitions sur 5.
+
+**Interprétation.** La sélection reste intéressante, même si les variantes avaient été repérées sur le registre. La perturbation du calendrier fragilise tous les candidats finaux.
+
+**Décision.** Conserver le mélange fixe et le contrôle de sélection imbriquée comme deux expériences séparées. La simulation ne mesure pas l’essai.
+
+**Prochaine expérience.** Tester la compression logarithmique des récences et durées, une pénalité par bloc imbriquée et la sensibilité par horizon.
+
+## 2026-12-25T16:06:35+00:00 — EXP002 — Contrôle Optuna sur la machine Kaggle
+
+**Constat.** API officielle des pages et du forum consultée de nouveau, métrique et limites conformes aux références. Le notebook v3 classé ne charge aucun optimiseur en soumission.
+
+**Interprétation.** Les versions locales et distantes diffèrent. L’import local ne garantit pas la disponibilité sur Kaggle.
+
+**Décision.** Autoriser dans la prochaine copie privée uniquement le diagnostic isolé de recherche Optuna, sans créer de journal distant ni utiliser un essai pour prédire. Conserver le mode soumission pour le réentraînement et le même EXP346. Aucun envoi au classement supplémentaire.
+
+**Prochaine expérience.** Vérifier le journal de sortie Kaggle, les trois essais et la présence du CSV. Repasser le drapeau de diagnostic à faux dans la version de travail.
+
+## 2026-12-25T16:10:16+00:00 — EXP002 — Vérification Kaggle du diagnostic isolé
+
+**Constat.** Version privée 4 terminée sur CPU sans Internet. Optuna 5.1.0, les trois essais synthétiques ont abouti. CSV relu par le notebook pour les six lignes en 12,0 secondes de calcul. Le modèle reste EXP346.
+
+**Interprétation.** Contrôle de compatibilité indépendant des résultats prédictifs.
+
+**Décision.** Drapeau désactivé dans la version locale. La ligne PRÊTE sans référence de soumission ni score signifie que le test privé est clos. Aucun quatrième envoi au classement.
+
+**Prochaine expérience.** Recontrôler les versions après changement de l’image Kaggle.
+
+## 2026-12-25T16:10:16+00:00 — EXP355–358, EXP361–362 — Neuf durées et récences, douze niveaux et évolutions
+
+**Constat.** Sur échelle log1p, Student atteint 0,63381 et Cox 0,63156. Avec les 12 variables de suivi, 0,63177 et 0,62973. En durées brutes avec suivi, 0,63402 ± 0,00286 et 0,63149 ± 0,00305. Perte 5/5 contre les références 245 et 244 dans cette dernière comparaison.
+
+**Interprétation.** Changer d’échelle n’explique pas la dégradation associée au bloc ajouté. Interaction des deux choix de −0,00014 et +0,00012 pour Student et Cox.
+
+**Décision.** Conserver le suivi sous forme de détériorations dans ces deux modèles. Les niveaux isolés ou une autre régularisation sont des hypothèses distinctes.
+
+**Prochaine expérience.** Étudier une contraction du suivi vers J0, en tenant compte du nombre de jours observés.
+
+## 2026-12-25T16:10:16+00:00 — EXP359–360 — Pénalité de bloc et perte de visites
+
+**Constat.** Choisir un facteur sur trois sous-plis dans {1, 2, 4, 8, 16} donne 0,63247, +0,00216 contre le facteur 2, gain 5/5. La borne 16 est sélectionnée 14 fois sur 25. Sous masquage de 50 % des jours après J0, le mélange perd 0,00449 avant J365, 0,00082 entre J365 et J729, puis 0,00470.
+
+**Interprétation.** Le choix du facteur semble toucher un plateau. Les paires précoces représentent 45,6 % des paires admissibles et expliquent 61,3 % de la perte globale du mélange.
+
+**Décision.** Isoler la recherche de pénalité et le diagnostic par horizon. Ne pas convertir ces diagnostics en pondérations choisies sur les plis externes.
+
+**Prochaine expérience.** EXP363–366, mesurer la variabilité de la configuration de CatBoost. EXP367 étend la grille à 128. EXP368 mesure la complémentarité par horizon.
+
+## 2026-12-25T16:12:47+00:00 — EXP363–368 — Stabilité des finalistes
+
+**Constat.** CatBoost compact 0,64113. Cinq graines 0,64096, profondeur 1 ou 3 à 0,63851 et 0,63861, arrêt à 110 arbres à 0,63894. Pénalité Cox étendue à 128, 0,63178 contre 0,63247. Huit changements sur 25, sept pertes. Gain du mélange vs CatBoost positif 5/5 dans les trois intervalles de temps même après retrait de jours.
+
+**Interprétation.** La variance observée entre plis n’est pas résolue par ces cinq graines. La meilleure pénalité interne peut surajuster les sous-plis. Dès J730, face à Student, le mélange passe de +0,00325 à −0,00085 sous retrait.
+
+**Décision.** Garder les réglages actuels comme témoins. Ni le choix de profondeur ni le choix du poids n’ont été validés dans l’essai.
+
+**Prochaine expérience.** Évaluer une perte de classement censurée, puis vérifier l’hétérogénéité du gain selon le recueil de PriorMED.
+
+## 2026-12-25T16:12:47+00:00 — EXP369–374 — Apprentissage linéaire par paires
+
+**Constat.** Sur les blocs de Student puis de CatBoost, 0,63545 et 0,63407 avec L2 de 0,5. À 0,1, 0,63033 et 0,63003. Poids égal par premier événement à 0,5, 0,63352 et 0,63388. Des avertissements de matmul sur le Mac ont motivé une réécriture avec np.dot. Les 150 plis réentraînés sans avertissement ont exactement les mêmes prédictions et concordent avec lifelines.
+
+**Interprétation.** La perte lisse donne des résultats proches de Student sur sa représentation. La pénalité plus faible diminue les scores dans ce périmètre.
+
+**Décision.** Conserver le code numérique vérifié et comparer à une version non linéaire. Les premières sorties ont été validées sans remplacement.
+
+**Prochaine expérience.** EXP375–376, objectif par paires dans XGBoost.
+
+## 2026-12-25T16:12:47+00:00 — EXP377 — Le mélange gagne-t-il pour tous les profils de recueil ?
+
+**Constat.** 622 patients ont une ligne de traitement antérieur, 524 n’en ont pas. Contre CatBoost, le duo gagne 0,00999 lorsque les deux ont une ligne, perd 0,00299 lorsqu’aucun n’en a et gagne 0,00379 sur les paires croisées. Après masquage, les paires croisées expliquent 88,2 % de la perte globale.
+
+**Interprétation.** Une absence de ligne ne prouve pas une absence de traitement. Les rangs relatifs du duo changent aussi quand le dossier individuel reste identique.
+
+**Décision.** Comparer les poids CatBoost sur six avec et sans ligne, 4/6, 3/6 ou 3/4, au témoin 4/4. Rangs calculés dans le pli entier, sans séparer les deux groupes.
+
+**Prochaine expérience.** EXP378 à EXP380, poids fixes. EXP381, sélectionner ces couples dans trois sous-plis du train uniquement.
+
+## 2026-12-25T16:13:29+00:00 — EXP375–376 — Classement par paires dans XGBoost
+
+**Constat.** À 170 arbres, taux 0,06 et L2 de 4, profondeur 1 à 0,63516 ± 0,00387 et profondeur 2 à 0,63397 ± 0,00434. Les deux objectifs ont une direction vérifiée. Le gradient et la majoration de courbure sont contrôlés par différences finies.
+
+**Interprétation.** L’optimisation directe d’une approximation du C ne suffit pas à dépasser le Cox de CatBoost sur ces mêmes variables. Corrélations 0,930 et 0,902 avec celui-ci.
+
+**Décision.** Tester la complémentarité du premier réglage et de la logistique linéaire avant toute conclusion sur leur utilité.
+
+**Prochaine expérience.** EXP383 à EXP386, substitution ou troisième composante à poids fixes.
+
+## 2026-12-25T16:14:26+00:00 — EXP378–381 — Faut-il moduler les poids selon PriorMED ?
+
+**Constat.** Réduire le poids de Student à zéro en l’absence de ligne et l’augmenter à la moitié autrement donne 0,64731 ± 0,00407. Gain de 0,00170 sur EXP346, intervalle bootstrap conditionnel [−0,00124, +0,00486]. Sans visites, 0,64227. Sans PriorMED, 0,63561. La procédure choisissant dans trois sous-plis donne 0,64649 ± 0,00372, Δ +0,00088, 4/5 gains.
+
+**Interprétation.** La formulation de la règle utilise un constat issu des mêmes plis. La dispersion est supérieure à celle du mélange fixe. Même la sélection imbriquée reste exploratoire.
+
+**Décision.** Conserver le modèle v3 comme référence de soumission. EXP379 est une piste locale, non soumise et non confirmée.
+
+**Prochaine expérience.** EXP382 mesure la perte partielle de dossiers. Rétablir l’équilibre entre familles en complétant les comparaisons de réductions et de stabilité.
+
+## 2026-12-25T16:14:26+00:00 — EXP383–386 — Complémentarité du classement direct
+
+**Constat.** Substitutions à 0,64473 et 0,64281. Ajout d’une composante à 0,64533 ou 0,64506. Témoin à 0,64561.
+
+**Interprétation.** Les poids fixes ne font pas ressortir d’avantage moyen sur ce registre.
+
+**Décision.** Garder les quatre comparaisons sans modifier le modèle de référence.
+
+**Prochaine expérience.** Vérifier la stabilité des supports L1 ainsi que le choix interne d’une réduction temporelle.
+
+## 2026-12-25T16:16:06+00:00 — EXP388–395 — Reprise des Coxnet après convergence incomplète
+
+**Constat.** L’ajustement à une seule pénalité a atteint la limite de 100 000 itérations dans certaines partitions des configurations 388, 389, 391 et 393. Les réglages 390, 392, 394 et 395 ont été inclus dans la même série.
+
+**Interprétation.** L’arrêt du solveur ne permet pas de classer ces réglages. Le contrôle sur les quinze premiers plis avec deux valeurs de pénalité montre que le chemin stabilise le problème.
+
+**Décision.** Archiver les huit séries initiales, 200 lignes et 40 fichiers, puis repartir de quatre fois la pénalité cible, puis du double, puis de la cible. Exclure les précédentes de toute agrégation. Toute nouvelle alerte lève une erreur.
+
+**Prochaine expérience.** Comparer à la référence et mesurer la stabilité des supports après vérification de chaque risque.
+
+## 2026-12-25T16:16:53+00:00 — EXP382, EXP396 — Perte partielle et sélective de l’historique médicamenteux
+
+**Constat.** Sur 100 masques uniformes à 25, 50 et 75 %, EXP379 devance EXP346 dans 98, 95 et 92 cas. À 50 %, C de 0,63887 contre 0,63688. À nombre constant de dossiers retirés, 311, la perte privilégiant les dossiers longs donne 0,63694 contre 0,63430, celle des courts 0,64144 contre 0,64012.
+
+**Interprétation.** La quantité d’information supprimée varie selon le mécanisme. Les 100 tirages n’apportent pas 100 cohortes indépendantes et ne révèlent pas les pratiques de l’essai.
+
+**Décision.** Garder les scénarios séparés du score nominal. Utiliser le gain d’EXP379 comme hypothèse à répliquer.
+
+**Prochaine expérience.** Étendre le contrôle aux domaines du registre et à la sélection interne avec perturbations des historiques.
+
+## 2026-12-25T16:16:53+00:00 — EXP387–395 — Réduction DeepHit et stabilité de la sélection Coxnet
+
+**Constat.** DeepHit choisit 18 fois la moyenne des fonctions de répartition et 7 fois l’opposé de la survie intégrée. Ces 7 changements diminuent le C externe. Moyenne 0,59816 contre 0,59938. Pour les Coxnet sur V4, alpha de 0,015 à 0,05, L1 de 0,25 à 1. Le meilleur des sept nouveaux scores V4 est 0,62828. Lasso enrichi 0,63316 ± 0,00668, 37,24 coefficients non nuls en moyenne, 10 communs aux 25 plis, Jaccard 0,562.
+
+**Interprétation.** L’importance des variables sélectionnées varie avec le découpage. Les mêmes risques ont été reproduits sur 250 plis pour contrôler les supports, après correction de la convergence.
+
+**Décision.** Garder les configurations et leurs dispersions dans le journal. Préférer les témoins plus stables pour la soumission actuelle.
+
+**Prochaine expérience.** Évaluer la sensibilité des coefficients retenus à la disparition de blocs sur un futur protocole défini avant l’analyse.
+
+## 2026-12-25T16:19:06+00:00 — EXP027, 108, 361, 362, 365, 367, 376, 387 — Arbitrage sur les configurations mesurées
+
+**Constat.** Ces huit variantes sont en recul dans au moins quatre répétitions et ne gagnent dans aucune. Couverture 25/25, comparateurs et écarts visibles dans le catalogue. Le cas le plus proche est l’extension de la grille de pénalité à −0,00069.
+
+**Interprétation.** Critère descriptif pour choisir la suite de cette campagne. Les répétitions ne constituent pas cinq échantillons indépendants.
+
+**Décision.** Écarter ces huit configurations précises du prochain envoi. Aucune exclusion générale d’une famille. Les OOF et tentatives sont conservées.
+
+**Prochaine expérience.** Réouvrir la comparaison si le groupe de variables, la population ou le protocole change.
+
+## 2026-12-25T16:19:06+00:00 — EXP193 — Consolider la reprise avant réutilisation
+
+**Constat.** L’audit a reproduit une interruption entre la sauvegarde du détail et celle de la synthèse, suivie d’une mauvaise attribution des paramètres. Une modification du code seul pouvait également laisser passer le cache.
+
+**Interprétation.** Les scores contrôlés ne suffisent pas à établir l’identité de la configuration.
+
+**Décision.** Vérifier le paramétrage dès la première réussite, puis les données, le code enregistré, les versions et les fichiers OOF. L’adoption initiale des archives privées intervient après recalcul des scores et examen du code des agents.
+
+**Prochaine expérience.** Valider le refus de paramètres modifiés, le redémarrage vierge et la réexécution depuis les archives. Sur un clone sans OOF privées, séparer le recalcul du journal original.
+
+## 2026-12-25T16:19:35+00:00 — EXP346 — Vérifier la copie consolidée sans envoi au classement
+
+**Constat.** Le journal et la CLI concordent sur les trois soumissions terminées. Aucun crédit restant. Les 13 825 scores de validation et 500 scores de diagnostic avec OOF ont été recalculés. Le mode soumission sans journal reproduit le CSV local à l’octet près.
+
+**Interprétation.** Les cellules de recherche et les contrôles de reprise ont évolué depuis les versions 3 et 4. Le choix du modèle et la sortie restent inchangés.
+
+**Décision.** Exécuter une seule fois la copie finale en privé sur CPU sans Internet. Aucun envoi au classement, même après un changement de date. Ne pas modifier la sélection finale.
+
+**Prochaine expérience.** Vérifier succès du noyau, chemin du CSV et concordance de l’empreinte avec le notebook livré.
+
+## 2026-12-25T16:22:31+00:00 — EXP193, EXP346 — Validation de la livraison après test d’interruption
+
+**Constat.** La version 5, CPU Kaggle hors ligne, Python 3.13.18, CatBoost 1.2.10, a validé six lignes en 12,63 secondes. Reprise locale en 56,29 s. Un nouveau test de coupure a montré un résumé de robustesse vide après interruption entre la sauvegarde du détail et celle du catalogue.
+
+**Interprétation.** Les OOF et les réglages soumis restent intacts. Le scénario de reprise et la mise à jour des contrôles dans un nouveau journal ont été corrigés. Double vérification sur un journal temporaire.
+
+**Décision.** La livraison à 165 cellules diffère de la version 5 par quatre cellules dédiées à la recherche. Nouvelle vérification technique privée du fichier corrigé, sans soumission supplémentaire. CSV de soumission identique sur le Mac.
+
+**Prochaine expérience.** Rapprocher le SHA de la livraison et de la copie gelée, vérifier le statut privé et la présence du fichier.
+
+## 2026-12-25T16:24:29+00:00 — EXP190–193, EXP346 — Contrôles de livraison et reprise
+
+**Constat.** Le 25 décembre 2026 à 16 h 22 UTC, 3 243 sur 3 881 équipes, 629 équipes à 0,69, médiane 0,70. Trois envois classés sur trois, terminés. La v6 privée correspond au SHA-256 du notebook local inscrit dans le suivi. Python 3.13.18, quatre CPU, un fil, CatBoost 1.2.10. Calcul du notebook en 13,15 s, test visible seulement. CSV téléchargés des v3 et v6 identiques à la sortie locale, 145 octets chacun malgré 831 octets affichés par la liste distante.
+
+**Interprétation.** Le risque sur le test caché ne peut pas être contrôlé individuellement. Les v4, v5 et v6 sont des vérifications techniques closes, statut PRET sans envoi. Les 3 scores publics restent arrondis. Aucun retour propre à l’essai clinique.
+
+**Décision.** Conserver le modèle v3 dans le notebook v6. Ne pas renvoyer les mêmes prédictions. Aucune sélection finale modifiée, aucune tâche planifiée. Les cellules ont été exécutées en mode recherche depuis les archives en 60,36 s. La recherche complète a été entraînée par vagues, pas relancée intégralement à vide. Le mode soumission est vérifié depuis un noyau vierge.
+
+**Prochaine expérience.** À la reprise, lire les trois documents puis les journaux. Utiliser uv et le mode recherche depuis le dépôt avec le manifeste privé. Les 3 worktrees sont conservés à la base e4b9705. Les chemins et les responsabilités sont dans agents.csv. Vérifier la validité de l’autorisation pour une nouvelle session avant tout transfert.
+
+## 2026-12-25T16:24:29+00:00 — EXP379, EXP381 — Bilan de campagne et priorités
+
+**Constat.** 317 pistes documentées, 252 configurations à 25/25 plis et 65 analyses ou contrôles. Quatre références retenues dont la constante, huit variantes précises écartées après test, 240 résultats exploratoires à confirmer, zéro mesure partielle, zéro blocage, zéro hors règlement. 24 683 lignes dont 13 825 scores externes, 6 000 internes, 4 475 diagnostics et 383 tentatives en erreur, interrompues ou invalidées conservées. Au total, 2 865 OOF actives, contrôlées avant reprise.
+
+**Interprétation.** Les petites différences de C estimées sur une cohorte unique ne démontrent pas un gain sur une autre étude. L’avance d’EXP379 vaut seulement 0,00004 et 0,00010 dans deux répétitions. L’interprétation du profil de recueil est centrale.
+
+**Décision.** EXP379 reste le meilleur résultat local, EXP346 conserve le meilleur résultat public. Aucune variante n’est déclarée optimale. Aucun calcul n’est en cours. Les contrôles de reprise et les audits relatifs aux données n’impliquent aucune garantie sur un nouveau jeu.
+
+**Prochaine expérience.** Priorité à la comparaison appariée des poids conditionnels et fixes sur des profils de suivi distincts. Préspécifier la perturbation simultanée des visites et des dossiers PriorMED, contrôler les choix dans les sous-plis et quantifier les inversions du classement par rééchantillonnage. Ensuite, étudier la contraction des niveaux de suivi vers J0 et la complémentarité du Lasso enrichi.

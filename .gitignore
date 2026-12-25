@@ -62,3 +62,5 @@ brain/*
 
 /data
 /.venv
+
+*.part
