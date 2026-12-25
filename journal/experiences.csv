@@ -1,0 +1,166 @@
+experience,creation_utc,etape,option,hypothese,reference,modele,modification,variables,parametres_json,protocole,source,etat,n_plis_valides,n_plis_prevus,cv_registre,ecart_type,delta_c,robustesse,duree_s,preuve,conclusion,prochaine_action
+EXP001,2026-12-25T15:40:49+00:00,1,C01,"Sens, censure, ex æquo et moyenne par étude",,,"Sens, censure, ex æquo et moyenne par étude",,{},J99-Harrell-5x5-v1,synthétique,Réalisée,,,,,,,,verifier_metrique,"Sens, censure, égalités et moyenne de deux études validés. Audit indépendant sur 1 728 triplets.",Contrôle à chaque reprise
+EXP002,2026-12-25T15:40:49+00:00,2,D01,Dépendances et Optuna hors ligne,,,Dépendances et Optuna hors ligne,,{},J99-Harrell-5x5-v1,environnement,Réalisée,,,,,,,,diagnostic_dependances,"Mac Python 3.12.16, 8/8 opérations réussies, Optuna 3/3. Diagnostic de recherche distant à confirmer.",Contrôle à chaque reprise
+EXP003,2026-12-25T15:40:49+00:00,2,D02,"Dictionnaire, plages et anomalies",,,"Dictionnaire, plages et anomalies",,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,audit_descriptif,"338 champs, 11 grades inconnus, 15 SAE positifs sans détail, 524 dossiers sans ligne PriorMED.",Contrôle à chaque reprise
+EXP004,2026-12-25T15:40:49+00:00,2,D03,Intégrité des jointures,,,Intégrité des jointures,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,blocs,1 146 et 6 dossiers conservés. Médiane par date. Fin incohérente et réponse associée neutralisées.,Contrôle à chaque reprise
+EXP005,2026-12-25T15:40:49+00:00,2,D04,Paires du registre et contrôle lifelines,,,Paires du registre et contrôle lifelines,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,paires,424 721 paires dont 171 concomitantes. Accord exact avec lifelines.,Contrôle à chaque reprise
+EXP006,2026-12-25T15:40:49+00:00,3,E01,Distributions et extrêmes,,,Distributions et extrêmes,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,exploration,12 QTcF extrêmes à examiner avec et sans écrêtage.,Contrôle à chaque reprise
+EXP007,2026-12-25T15:40:49+00:00,3,E02,Kaplan–Meier par groupe,,,Kaplan–Meier par groupe,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,exploration,"Médiane Kaplan–Meier conditionnelle de 1 009 jours après J99, S(365) = 0,766.",Contrôle à chaque reprise
+EXP008,2026-12-25T15:40:49+00:00,3,E03,Durées selon le statut,,,Durées selon le statut,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,exploration,"606 événements et 540 censures, ne pas traiter le temps censuré comme une durée exacte.",Contrôle à chaque reprise
+EXP009,2026-12-25T15:40:49+00:00,3,E04,Absences conjointes,,,Absences conjointes,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,exploration,"680 patients sur cinq tables, 466 sur moins de cinq.",Contrôle à chaque reprise
+EXP010,2026-12-25T15:40:49+00:00,3,E05,"Fréquence, dates et intervalles",,,"Fréquence, dates et intervalles",,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,exploration,Deux dossiers sans aucune des cinq tables. Comparer dates et intensité.,Contrôle à chaque reprise
+EXP011,2026-12-25T15:40:49+00:00,3,E06,Spearman et effectifs,,,Spearman et effectifs,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,exploration,Vérifier la redondance des mesures ECG et des codes avec effectifs communs.,Contrôle à chaque reprise
+EXP012,2026-12-25T15:40:49+00:00,3,E07,Structure ACP,,,Structure ACP,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,exploration,95 % de variance avec 18/21 axes J0 et 15/18 axes de mesures.,Contrôle à chaque reprise
+EXP013,2026-12-25T15:40:49+00:00,3,E08,K-Means et hiérarchie,,,K-Means et hiérarchie,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,exploration,"Silhouettes K-Means 0,074 et Ward 0,068. Tester les distances.",Contrôle à chaque reprise
+EXP014,2026-12-25T15:40:49+00:00,3,E09,Stabilité UMAP,,,Stabilité UMAP,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,exploration,"Recouvrement moyen des 15 voisins 0,550 sur trois graines. Comparer à la disponibilité.",Contrôle à chaque reprise
+EXP015,2026-12-25T15:40:49+00:00,4,CV,Plis patients équilibrés par événement et durée,,,Plis patients équilibrés par événement et durée,,{},J99-Harrell-5x5-v1,registre,Réalisée,,,,,,,,figer,"Partitions graines 42, 137, 271, 409, 811 contrôlées et sauvegardées.",Contrôle à chaque reprise
+EXP020,2026-12-25T15:40:49+00:00,5,V0,Contrôle constant,,Constant,Contrôle constant,V0,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP021,2026-12-25T15:40:49+00:00,5,V1,Clinique et mesures J0,EXP020,Cox Ridge,Clinique et mesures J0,V1,"{""l2"": 1.0}",J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP022,2026-12-25T15:40:49+00:00,5,V2,Historique disponible à J0,EXP021,Cox Ridge,Historique disponible à J0,V2,"{""l2"": 1.0}",J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP023,2026-12-25T15:40:49+00:00,5,V3,Sécurité et médicaments jusqu’à J99,EXP022,Cox Ridge,Sécurité et médicaments jusqu’à J99,V3,"{""l2"": 1.0}",J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP024,2026-12-25T15:40:49+00:00,5,V4,Dernier suivi,EXP023,Cox Ridge,Dernier suivi,V4,"{""l2"": 1.0}",J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP025,2026-12-25T15:40:49+00:00,5,V5,Variations,EXP024,Cox Ridge,Variations,V5,"{""l2"": 1.0}",J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP026,2026-12-25T15:40:49+00:00,5,V6,"Dates, intensité et absences",EXP025,Cox Ridge,"Dates, intensité et absences",V6,"{""l2"": 1.0}",J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP027,2026-12-25T15:40:49+00:00,5,V7,Détails rares,EXP026,Cox Ridge,Détails rares,V7,"{""l2"": 1.0}",J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP030,2026-12-25T15:40:49+00:00,6,Bloc-premier,Ajout isolé de premier,EXP022,Cox Ridge,Ajout isolé de premier,V2+premier,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP031,2026-12-25T15:40:49+00:00,6,Bloc-dernier,Ajout isolé de dernier,EXP022,Cox Ridge,Ajout isolé de dernier,V2+dernier,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP032,2026-12-25T15:40:49+00:00,6,Bloc-moyenne,Ajout isolé de moyenne,EXP022,Cox Ridge,Ajout isolé de moyenne,V2+moyenne,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP033,2026-12-25T15:40:49+00:00,6,Bloc-mediane,Ajout isolé de mediane,EXP022,Cox Ridge,Ajout isolé de mediane,V2+mediane,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP034,2026-12-25T15:40:49+00:00,6,Bloc-min,Ajout isolé de min,EXP022,Cox Ridge,Ajout isolé de min,V2+min,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP035,2026-12-25T15:40:49+00:00,6,Bloc-max,Ajout isolé de max,EXP022,Cox Ridge,Ajout isolé de max,V2+max,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP036,2026-12-25T15:40:49+00:00,6,Bloc-ecart,Ajout isolé de ecart,EXP022,Cox Ridge,Ajout isolé de ecart,V2+ecart,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP037,2026-12-25T15:40:49+00:00,6,Bloc-delta,Ajout isolé de delta,EXP022,Cox Ridge,Ajout isolé de delta,V2+delta,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP038,2026-12-25T15:40:49+00:00,6,Bloc-relatif,Ajout isolé de relatif,EXP022,Cox Ridge,Ajout isolé de relatif,V2+relatif,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP039,2026-12-25T15:40:49+00:00,6,Bloc-pente,Ajout isolé de pente,EXP022,Cox Ridge,Ajout isolé de pente,V2+pente,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP040,2026-12-25T15:40:49+00:00,6,Bloc-fenetres,Ajout isolé de fenetres,EXP022,Cox Ridge,Ajout isolé de fenetres,V2+fenetres,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP041,2026-12-25T15:40:49+00:00,6,Bloc-deterioration,Ajout isolé de deterioration,EXP022,Cox Ridge,Ajout isolé de deterioration,V2+deterioration,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP042,2026-12-25T15:40:49+00:00,6,Bloc-mesures,Ajout isolé de mesures,EXP022,Cox Ridge,Ajout isolé de mesures,V2+mesures,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP043,2026-12-25T15:40:49+00:00,6,Bloc-jours,Ajout isolé de jours,EXP022,Cox Ridge,Ajout isolé de jours,V2+jours,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP044,2026-12-25T15:40:49+00:00,6,Bloc-intervalle,Ajout isolé de intervalle,EXP022,Cox Ridge,Ajout isolé de intervalle,V2+intervalle,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP045,2026-12-25T15:40:49+00:00,6,Bloc-anciennete,Ajout isolé de anciennete,EXP022,Cox Ridge,Ajout isolé de anciennete,V2+anciennete,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP046,2026-12-25T15:40:49+00:00,6,Bloc-dates,Ajout isolé de dates,EXP022,Cox Ridge,Ajout isolé de dates,V2+dates,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP047,2026-12-25T15:40:49+00:00,6,Bloc-frequence,Ajout isolé de frequence,EXP022,Cox Ridge,Ajout isolé de frequence,V2+frequence,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP048,2026-12-25T15:40:49+00:00,6,Bloc-absence,Ajout isolé de absence,EXP022,Cox Ridge,Ajout isolé de absence,V2+absence,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP049,2026-12-25T15:40:49+00:00,6,Bloc-manquants,Ajout isolé de manquants,EXP022,Cox Ridge,Ajout isolé de manquants,V2+manquants,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP050,2026-12-25T15:40:49+00:00,6,Bloc-imc,Ajout isolé de imc,EXP022,Cox Ridge,Ajout isolé de imc,V2+imc,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP051,2026-12-25T15:40:49+00:00,6,Bloc-sites,Ajout isolé de sites,EXP022,Cox Ridge,Ajout isolé de sites,V2+sites,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP052,2026-12-25T15:40:49+00:00,6,Bloc-diagnostic,Ajout isolé de diagnostic,EXP022,Cox Ridge,Ajout isolé de diagnostic,V2+diagnostic,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP053,2026-12-25T15:40:49+00:00,6,Bloc-diversite,Ajout isolé de diversite,EXP022,Cox Ridge,Ajout isolé de diversite,V2+diversite,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP054,2026-12-25T15:40:49+00:00,6,Bloc-presence,Ajout isolé de presence,EXP022,Cox Ridge,Ajout isolé de presence,V2+presence,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP055,2026-12-25T15:40:49+00:00,6,Bloc-nombre,Ajout isolé de nombre,EXP022,Cox Ridge,Ajout isolé de nombre,V2+nombre,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP056,2026-12-25T15:40:49+00:00,6,Bloc-recence,Ajout isolé de recence,EXP022,Cox Ridge,Ajout isolé de recence,V2+recence,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP057,2026-12-25T15:40:49+00:00,6,Bloc-duree,Ajout isolé de duree,EXP022,Cox Ridge,Ajout isolé de duree,V2+duree,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP058,2026-12-25T15:40:49+00:00,6,Bloc-categories,Ajout isolé de categories,EXP022,Cox Ridge,Ajout isolé de categories,V2+categories,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP059,2026-12-25T15:40:49+00:00,6,Bloc-suivi,Ajout isolé de suivi,EXP022,Cox Ridge,Ajout isolé de suivi,V2+suivi,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP060,2026-12-25T15:40:49+00:00,6,Ablation-VS,Retrait de VS,EXP027,Cox Ridge,Retrait de VS,V7-VS,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP080,2026-12-25T15:40:49+00:00,6,Ablation-VS,Retrait de VS,EXP116,CatBoost Cox,Retrait de VS,V7-VS,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP061,2026-12-25T15:40:49+00:00,6,Ablation-ECOG,Retrait de ECOG,EXP027,Cox Ridge,Retrait de ECOG,V7-ECOG,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP081,2026-12-25T15:40:49+00:00,6,Ablation-ECOG,Retrait de ECOG,EXP116,CatBoost Cox,Retrait de ECOG,V7-ECOG,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP062,2026-12-25T15:40:49+00:00,6,Ablation-ECG,Retrait de ECG,EXP027,Cox Ridge,Retrait de ECG,V7-ECG,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP082,2026-12-25T15:40:49+00:00,6,Ablation-ECG,Retrait de ECG,EXP116,CatBoost Cox,Retrait de ECG,V7-ECG,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP063,2026-12-25T15:40:49+00:00,6,Ablation-QS1,Retrait de QS1,EXP027,Cox Ridge,Retrait de QS1,V7-QS1,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP083,2026-12-25T15:40:49+00:00,6,Ablation-QS1,Retrait de QS1,EXP116,CatBoost Cox,Retrait de QS1,V7-QS1,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP064,2026-12-25T15:40:49+00:00,6,Ablation-QS2,Retrait de QS2,EXP027,Cox Ridge,Retrait de QS2,V7-QS2,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP084,2026-12-25T15:40:49+00:00,6,Ablation-QS2,Retrait de QS2,EXP116,CatBoost Cox,Retrait de QS2,V7-QS2,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP065,2026-12-25T15:40:49+00:00,6,Ablation-PriorMED,Retrait de PriorMED,EXP027,Cox Ridge,Retrait de PriorMED,V7-PriorMED,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP085,2026-12-25T15:40:49+00:00,6,Ablation-PriorMED,Retrait de PriorMED,EXP116,CatBoost Cox,Retrait de PriorMED,V7-PriorMED,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP066,2026-12-25T15:40:49+00:00,6,Ablation-PriorRAD,Retrait de PriorRAD,EXP027,Cox Ridge,Retrait de PriorRAD,V7-PriorRAD,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP086,2026-12-25T15:40:49+00:00,6,Ablation-PriorRAD,Retrait de PriorRAD,EXP116,CatBoost Cox,Retrait de PriorRAD,V7-PriorRAD,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP067,2026-12-25T15:40:49+00:00,6,Ablation-PriorSUR,Retrait de PriorSUR,EXP027,Cox Ridge,Retrait de PriorSUR,V7-PriorSUR,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP087,2026-12-25T15:40:49+00:00,6,Ablation-PriorSUR,Retrait de PriorSUR,EXP116,CatBoost Cox,Retrait de PriorSUR,V7-PriorSUR,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP068,2026-12-25T15:40:49+00:00,6,Ablation-clinique,Retrait de clinique,EXP027,Cox Ridge,Retrait de clinique,V7-clinique,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP088,2026-12-25T15:40:49+00:00,6,Ablation-clinique,Retrait de clinique,EXP116,CatBoost Cox,Retrait de clinique,V7-clinique,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP069,2026-12-25T15:40:49+00:00,6,Ablation-histoire,Retrait de histoire,EXP027,Cox Ridge,Retrait de histoire,V7-histoire,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP089,2026-12-25T15:40:49+00:00,6,Ablation-histoire,Retrait de histoire,EXP116,CatBoost Cox,Retrait de histoire,V7-histoire,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP070,2026-12-25T15:40:49+00:00,6,Ablation-securite,Retrait de securite,EXP027,Cox Ridge,Retrait de securite,V7-securite,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP090,2026-12-25T15:40:49+00:00,6,Ablation-securite,Retrait de securite,EXP116,CatBoost Cox,Retrait de securite,V7-securite,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP071,2026-12-25T15:40:49+00:00,6,Ablation-dernier,Retrait de dernier,EXP027,Cox Ridge,Retrait de dernier,V7-dernier,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP091,2026-12-25T15:40:49+00:00,6,Ablation-dernier,Retrait de dernier,EXP116,CatBoost Cox,Retrait de dernier,V7-dernier,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP072,2026-12-25T15:40:49+00:00,6,Ablation-delta,Retrait de delta,EXP027,Cox Ridge,Retrait de delta,V7-delta,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP092,2026-12-25T15:40:49+00:00,6,Ablation-delta,Retrait de delta,EXP116,CatBoost Cox,Retrait de delta,V7-delta,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP073,2026-12-25T15:40:49+00:00,6,Ablation-dates,Retrait de dates,EXP027,Cox Ridge,Retrait de dates,V7-dates,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP093,2026-12-25T15:40:49+00:00,6,Ablation-dates,Retrait de dates,EXP116,CatBoost Cox,Retrait de dates,V7-dates,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP074,2026-12-25T15:40:49+00:00,6,Ablation-frequence,Retrait de frequence,EXP027,Cox Ridge,Retrait de frequence,V7-frequence,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP094,2026-12-25T15:40:49+00:00,6,Ablation-frequence,Retrait de frequence,EXP116,CatBoost Cox,Retrait de frequence,V7-frequence,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP075,2026-12-25T15:40:49+00:00,6,Ablation-absence,Retrait de absence,EXP027,Cox Ridge,Retrait de absence,V7-absence,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP095,2026-12-25T15:40:49+00:00,6,Ablation-absence,Retrait de absence,EXP116,CatBoost Cox,Retrait de absence,V7-absence,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP076,2026-12-25T15:40:49+00:00,6,Ablation-codes,Retrait de codes,EXP027,Cox Ridge,Retrait de codes,V7-codes,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP096,2026-12-25T15:40:49+00:00,6,Ablation-codes,Retrait de codes,EXP116,CatBoost Cox,Retrait de codes,V7-codes,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP101,2026-12-25T15:40:49+00:00,7,M01,Comparer Cox Ridge à Cox,EXP024,Cox Ridge,Comparer Cox Ridge à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP102,2026-12-25T15:40:49+00:00,7,M02,Comparer Cox Elastic Net à Cox,EXP024,Cox Elastic Net,Comparer Cox Elastic Net à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP103,2026-12-25T15:40:49+00:00,7,M03,Comparer CatBoost Cox à Cox,EXP024,CatBoost Cox,Comparer CatBoost Cox à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP104,2026-12-25T15:40:49+00:00,7,M04,Comparer XGBoost AFT à Cox,EXP024,XGBoost AFT,Comparer XGBoost AFT à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP105,2026-12-25T15:40:49+00:00,7,M05,Comparer Random Survival Forest à Cox,EXP024,Random Survival Forest,Comparer Random Survival Forest à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP106,2026-12-25T15:40:49+00:00,7,M06,Comparer Gradient Boosting Survival à Cox,EXP024,Gradient Boosting Survival,Comparer Gradient Boosting Survival à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP107,2026-12-25T15:40:49+00:00,7,M07,Comparer DeepSurv à Cox,EXP024,DeepSurv,Comparer DeepSurv à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP108,2026-12-25T15:40:49+00:00,7,M08,Comparer DeepHit à Cox,EXP024,DeepHit,Comparer DeepHit à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP109,2026-12-25T15:40:49+00:00,7,M09,Comparer AFT Student à Cox,EXP024,AFT Student,Comparer AFT Student à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP110,2026-12-25T15:40:49+00:00,7,M10,Comparer Cox noyau à Cox,EXP024,Cox noyau,Comparer Cox noyau à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP111,2026-12-25T15:40:49+00:00,7,M02-L1,Comparer Cox Lasso à Cox,EXP024,Cox Lasso,Comparer Cox Lasso à Cox,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP116,2026-12-25T15:40:49+00:00,6,Arbre-complet,Référence des retraits arbres,EXP027,CatBoost Cox,Référence des retraits arbres,V7,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP120,2026-12-25T15:40:49+00:00,6,F0,Imputation par type,EXP024,Cox Ridge,Imputation par type,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP121,2026-12-25T15:40:49+00:00,6,F1,Indicateurs ajoutés,EXP024,Cox Ridge,Indicateurs ajoutés,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP122,2026-12-25T15:40:49+00:00,6,F2,Manquants natifs,EXP024,CatBoost Cox,Manquants natifs,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP123,2026-12-25T15:40:49+00:00,6,F3,Écrêtage robuste,EXP024,Cox Ridge,Écrêtage robuste,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP124,2026-12-25T15:40:49+00:00,6,F4,Sans écrêtage,EXP024,Cox Ridge,Sans écrêtage,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP125,2026-12-25T15:40:49+00:00,6,F5,Quasi-constantes,EXP024,Cox Ridge,Quasi-constantes,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP126,2026-12-25T15:40:49+00:00,6,F6,Fréquence minimale,EXP024,Cox Ridge,Fréquence minimale,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP127,2026-12-25T15:40:49+00:00,6,F7,Redondances,EXP024,Cox Ridge,Redondances,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP128,2026-12-25T15:40:49+00:00,6,F8,Sélection Lasso,EXP024,Cox Ridge,Sélection Lasso,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP129,2026-12-25T15:40:49+00:00,6,F9,Sélection Elastic Net,EXP024,Cox Ridge,Sélection Elastic Net,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP130,2026-12-25T15:40:49+00:00,6,F10,Permutation interne,EXP024,Cox Ridge,Permutation interne,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP131,2026-12-25T15:40:49+00:00,6,F11,ACP 95 % seule,EXP024,Cox Ridge,ACP 95 % seule,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP132,2026-12-25T15:40:49+00:00,6,F12,ACP 95 % ajoutée,EXP024,Cox Ridge,ACP 95 % ajoutée,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP133,2026-12-25T15:40:49+00:00,6,F13,Distances K-Means,EXP024,Cox Ridge,Distances K-Means,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP134,2026-12-25T15:40:49+00:00,6,F14,Distances hiérarchiques,EXP024,Cox Ridge,Distances hiérarchiques,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP135,2026-12-25T15:40:49+00:00,6,F15,UMAP,EXP024,Cox Ridge,UMAP,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP136,2026-12-25T15:40:49+00:00,6,F16,Indicateurs seuls,EXP024,Cox Ridge,Indicateurs seuls,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP137,2026-12-25T15:40:49+00:00,6,F17,Mesures seules,EXP024,Cox Ridge,Mesures seules,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP138,2026-12-25T15:40:49+00:00,6,F18,Mesures et indicateurs,EXP024,Cox Ridge,Mesures et indicateurs,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP139,2026-12-25T15:40:49+00:00,6,F19,Tous les blocs,EXP024,Cox Ridge,Tous les blocs,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP140,2026-12-25T15:40:49+00:00,6,F20,Compact sans codes,EXP024,Cox Ridge,Compact sans codes,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP141,2026-12-25T15:40:49+00:00,6,F21,Combinaison des variables synthétiques,EXP024,Cox Ridge,Combinaison des variables synthétiques,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP150,2026-12-25T15:40:49+00:00,8,H0,Grille sur pénalité L2,EXP024,Cox Ridge,Grille sur pénalité L2,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP151,2026-12-25T15:40:49+00:00,8,H1,Tirage aléatoire sur pénalité L2,EXP024,Cox Ridge,Tirage aléatoire sur pénalité L2,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP152,2026-12-25T15:40:49+00:00,8,H2,Optuna TPE sur pénalité L2,EXP024,Cox Ridge,Optuna TPE sur pénalité L2,V4,{},J99-Harrell-5x5-v1,registre,À tester,,25,,,,,,,,Exécuter et vérifier
+EXP160,2026-12-25T15:40:49+00:00,9,S0,Erreurs par groupe,EXP022,,Erreurs par groupe,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP161,2026-12-25T15:40:49+00:00,9,S1,Masquer PR et QRS,EXP022,,Masquer PR et QRS,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP162,2026-12-25T15:40:49+00:00,9,S2,Réentraîner sans PR et QRS,EXP022,,Réentraîner sans PR et QRS,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP163,2026-12-25T15:40:49+00:00,9,S3,Masquer 25 % des suivis,EXP022,,Masquer 25 % des suivis,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP164,2026-12-25T15:40:49+00:00,9,S4,Masquer 50 % des suivis,EXP022,,Masquer 50 % des suivis,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP165,2026-12-25T15:40:49+00:00,9,S5,Masquer tous les suivis,EXP022,,Masquer tous les suivis,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP166,2026-12-25T15:40:49+00:00,9,S6,Aucune visite,EXP022,,Aucune visite,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP167,2026-12-25T15:40:49+00:00,9,S7,Tirage uniforme,EXP022,,Tirage uniforme,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP168,2026-12-25T15:40:49+00:00,9,S8,Surpondérer le suivi rare,EXP022,,Surpondérer le suivi rare,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP169,2026-12-25T15:40:49+00:00,9,S9,Schéma inédit,EXP022,,Schéma inédit,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP170,2026-12-25T15:40:49+00:00,9,S10,Permutations conjointes,EXP022,,Permutations conjointes,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP171,2026-12-25T15:40:49+00:00,9,S11,Bootstrap patient apparié,EXP022,,Bootstrap patient apparié,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP172,2026-12-25T15:40:49+00:00,9,S12,Masquer VS,EXP022,,Masquer VS,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP173,2026-12-25T15:40:49+00:00,9,S13,Masquer ECOG,EXP022,,Masquer ECOG,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP174,2026-12-25T15:40:49+00:00,9,S14,Masquer ECG,EXP022,,Masquer ECG,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP175,2026-12-25T15:40:49+00:00,9,S15,Masquer QS1,EXP022,,Masquer QS1,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP176,2026-12-25T15:40:49+00:00,9,S16,Masquer QS2,EXP022,,Masquer QS2,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP177,2026-12-25T15:40:49+00:00,9,S17,Masquer PriorSUR,EXP022,,Masquer PriorSUR,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP178,2026-12-25T15:40:49+00:00,9,S18,Masquer PriorMED,EXP022,,Masquer PriorMED,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP179,2026-12-25T15:40:49+00:00,9,S19,Masquer PriorRAD,EXP022,,Masquer PriorRAD,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP180,2026-12-25T15:40:49+00:00,10,B0,Corrélations et erreurs communes,EXP024,,Corrélations et erreurs communes,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP181,2026-12-25T15:40:49+00:00,10,B1,Rangs par paire,EXP024,,Rangs par paire,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP182,2026-12-25T15:40:49+00:00,10,B2,Rangs multiples,EXP024,,Rangs multiples,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP183,2026-12-25T15:40:49+00:00,10,B3,Poids internes,EXP024,,Poids internes,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP184,2026-12-25T15:40:49+00:00,10,B4,Stacking interne,EXP024,,Stacking interne,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP190,2026-12-25T15:40:49+00:00,12,Q0,Noyau vierge local,,,Noyau vierge local,,{},J99-Harrell-5x5-v1,environnement,À tester,,,,,,,,,,Exécuter et vérifier
+EXP191,2026-12-25T15:40:49+00:00,12,Q1,Kaggle privé,,,Kaggle privé,,{},J99-Harrell-5x5-v1,environnement,À tester,,,,,,,,,,Exécuter et vérifier
+EXP192,2026-12-25T15:40:49+00:00,12,Q2,Format CSV et alignement,,,Format CSV et alignement,,{},J99-Harrell-5x5-v1,environnement,À tester,,,,,,,,,,Exécuter et vérifier
+EXP193,2026-12-25T15:40:49+00:00,11,Q3,"Journal, reprise et tableau de bord",,,"Journal, reprise et tableau de bord",,{},J99-Harrell-5x5-v1,environnement,À tester,,,,,,,,,,Exécuter et vérifier
+EXP200,2026-12-25T15:40:49+00:00,7,P0,AFT Student ddl 2,EXP024,,AFT Student ddl 2,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP201,2026-12-25T15:40:49+00:00,7,P1,Boosting AFT profondeur 1,EXP024,,Boosting AFT profondeur 1,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP202,2026-12-25T15:40:49+00:00,7,P2,Pénaliser vers des effets publiés sur champs documentés,EXP024,,Pénaliser vers des effets publiés sur champs documentés,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP203,2026-12-25T15:40:49+00:00,7,P3,Faux prédicteurs et sélection interne,EXP024,,Faux prédicteurs et sélection interne,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP204,2026-12-25T15:40:49+00:00,7,P4,Simulation de classements publics,EXP024,,Simulation de classements publics,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP205,2026-12-25T15:40:49+00:00,7,P5,Pseudo-étiquetage automatique,EXP024,,Pseudo-étiquetage automatique,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP206,2026-12-25T15:40:49+00:00,7,P6,Adaptation non supervisée,EXP024,,Adaptation non supervisée,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP207,2026-12-25T15:40:49+00:00,7,P7,Cox à pénalité par bloc,EXP024,,Cox à pénalité par bloc,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP208,2026-12-25T15:40:49+00:00,7,P8,Interactions thérapie et histoire,EXP024,,Interactions thérapie et histoire,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP209,2026-12-25T15:40:49+00:00,7,P9,Sensibilité au calendrier des visites,EXP024,,Sensibilité au calendrier des visites,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP210,2026-12-25T15:42:27+00:00,7,P10,IPCW à horizon fixe,EXP024,,IPCW à horizon fixe,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
+EXP211,2026-12-25T15:42:27+00:00,7,P11,Restriction du spectre des âges,EXP024,,Restriction du spectre des âges,,{},J99-Harrell-5x5-v1,registre,À tester,,,,,,,,,,Exécuter et vérifier
