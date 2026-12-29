@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="425" viewBox="0 0 1056 425" role="img" aria-labelledby="titre description">
+<title id="titre">C-index après masquage de données à la prédiction</title>
+<desc id="description">C-index moyen sur les 25 plis. Les scores élevés sont plus foncés. AFT de Student. Référence, 0,63592. Sans visites, 0,63316. Sans historique médicamenteux, 0,61513. CatBoost Cox. Référence, 0,64113. Sans visites, 0,63479. Sans historique médicamenteux, 0,63561. Poids égaux. Référence, 0,64558. Sans visites, 0,64095. Sans historique médicamenteux, 0,63271. Poids 2/1. Référence, 0,64561. Sans visites, 0,64015. Sans historique médicamenteux, 0,63532. Poids adaptatifs. Référence, 0,64731. Sans visites, 0,64227. Sans historique médicamenteux, 0,63561.</desc>
+<rect x="1" y="1" width="1054" height="423" rx="16" fill="#f8fafc" stroke="#d0dbe5" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34.0" y="47" text-anchor="start" fill="#18324a" font-size="26" font-weight="bold">C-index après masquage de données à la prédiction</text>
+<path d="M34 73h988" stroke="#d0dbe5"/>
+<text x="34.0" y="114" text-anchor="start" fill="#476074" font-size="19" font-weight="bold">Modèle</text>
+<text x="376.0" y="113" text-anchor="middle" fill="#476074" font-size="19" font-weight="bold">Référence</text>
+<text x="634.0" y="113" text-anchor="middle" fill="#476074" font-size="19" font-weight="bold">Sans visites</text>
+<text x="892.0" y="100" text-anchor="middle" fill="#476074" font-size="19" font-weight="bold">Sans historique</text>
+<text x="892.0" y="126" text-anchor="middle" fill="#476074" font-size="19" font-weight="bold">médicamenteux</text>
+<text x="34.0" y="167" text-anchor="start" fill="#18324a" font-size="21">AFT de Student</text>
+<rect x="249" y="135" width="254" height="50" fill="#087669" fill-opacity="0.325"/>
+<text x="376.0" y="168" text-anchor="middle" fill="#18324a" font-size="22">0,63592</text>
+<rect x="507" y="135" width="254" height="50" fill="#087669" fill-opacity="0.290"/>
+<text x="634.0" y="168" text-anchor="middle" fill="#18324a" font-size="22">0,63316</text>
+<rect x="765" y="135" width="254" height="50" fill="#087669" fill-opacity="0.060"/>
+<text x="892.0" y="168" text-anchor="middle" fill="#18324a" font-size="22">0,61513</text>
+<text x="34.0" y="221" text-anchor="start" fill="#18324a" font-size="21">CatBoost Cox</text>
+<rect x="249" y="189" width="254" height="50" fill="#087669" fill-opacity="0.391"/>
+<text x="376.0" y="222" text-anchor="middle" fill="#18324a" font-size="22">0,64113</text>
+<rect x="507" y="189" width="254" height="50" fill="#087669" fill-opacity="0.311"/>
+<text x="634.0" y="222" text-anchor="middle" fill="#18324a" font-size="22">0,63479</text>
+<rect x="765" y="189" width="254" height="50" fill="#087669" fill-opacity="0.321"/>
+<text x="892.0" y="222" text-anchor="middle" fill="#18324a" font-size="22">0,63561</text>
+<text x="34.0" y="275" text-anchor="start" fill="#18324a" font-size="21">Poids égaux</text>
+<rect x="249" y="243" width="254" height="50" fill="#087669" fill-opacity="0.448"/>
+<text x="376.0" y="276" text-anchor="middle" fill="#18324a" font-size="22">0,64558</text>
+<rect x="507" y="243" width="254" height="50" fill="#087669" fill-opacity="0.389"/>
+<text x="634.0" y="276" text-anchor="middle" fill="#18324a" font-size="22">0,64095</text>
+<rect x="765" y="243" width="254" height="50" fill="#087669" fill-opacity="0.284"/>
+<text x="892.0" y="276" text-anchor="middle" fill="#18324a" font-size="22">0,63271</text>
+<text x="34.0" y="329" text-anchor="start" fill="#18324a" font-size="21">Poids 2/1</text>
+<rect x="249" y="297" width="254" height="50" fill="#087669" fill-opacity="0.448"/>
+<text x="376.0" y="330" text-anchor="middle" fill="#18324a" font-size="22">0,64561</text>
+<rect x="507" y="297" width="254" height="50" fill="#087669" fill-opacity="0.379"/>
+<text x="634.0" y="330" text-anchor="middle" fill="#18324a" font-size="22">0,64015</text>
+<rect x="765" y="297" width="254" height="50" fill="#087669" fill-opacity="0.317"/>
+<text x="892.0" y="330" text-anchor="middle" fill="#18324a" font-size="22">0,63532</text>
+<text x="34.0" y="383" text-anchor="start" fill="#18324a" font-size="21">Poids adaptatifs</text>
+<rect x="249" y="351" width="254" height="50" fill="#087669" fill-opacity="0.470"/>
+<text x="376.0" y="384" text-anchor="middle" fill="#18324a" font-size="22" font-weight="bold">0,64731</text>
+<rect x="507" y="351" width="254" height="50" fill="#087669" fill-opacity="0.406"/>
+<text x="634.0" y="384" text-anchor="middle" fill="#18324a" font-size="22">0,64227</text>
+<rect x="765" y="351" width="254" height="50" fill="#087669" fill-opacity="0.321"/>
+<text x="892.0" y="384" text-anchor="middle" fill="#18324a" font-size="22">0,63561</text>
+</g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="317" viewBox="0 0 1056 317" role="img" aria-labelledby="titre description">
+<title id="titre">Cox elastic net à J99 · grille des pénalités</title>
+<desc id="description">C-index moyen sur les 25 plis. Les scores élevés sont plus foncés. 25 %. α = 0,015, 0,61783. α = 0,025, 0,62107. α = 0,050, 0,62597. 50 %. α = 0,015, 0,62107. α = 0,025, 0,62504. α = 0,050, 0,62828. 100 %. α = 0,015, 0,62500. α = 0,025, 0,62781. α = 0,050, 0,62561.</desc>
+<rect x="1" y="1" width="1054" height="315" rx="16" fill="#f8fafc" stroke="#d0dbe5" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34.0" y="47" text-anchor="start" fill="#18324a" font-size="26" font-weight="bold">Cox elastic net à J99 · grille des pénalités</text>
+<path d="M34 73h988" stroke="#d0dbe5"/>
+<text x="34.0" y="114" text-anchor="start" fill="#476074" font-size="19" font-weight="bold">Part L1</text>
+<text x="376.0" y="113" text-anchor="middle" fill="#476074" font-size="19" font-weight="bold">α = 0,015</text>
+<text x="634.0" y="113" text-anchor="middle" fill="#476074" font-size="19" font-weight="bold">α = 0,025</text>
+<text x="892.0" y="113" text-anchor="middle" fill="#476074" font-size="19" font-weight="bold">α = 0,050</text>
+<text x="34.0" y="167" text-anchor="start" fill="#18324a" font-size="21">25 %</text>
+<rect x="249" y="135" width="254" height="50" fill="#087669" fill-opacity="0.060"/>
+<text x="376.0" y="168" text-anchor="middle" fill="#18324a" font-size="22">0,61783</text>
+<rect x="507" y="135" width="254" height="50" fill="#087669" fill-opacity="0.187"/>
+<text x="634.0" y="168" text-anchor="middle" fill="#18324a" font-size="22">0,62107</text>
+<rect x="765" y="135" width="254" height="50" fill="#087669" fill-opacity="0.379"/>
+<text x="892.0" y="168" text-anchor="middle" fill="#18324a" font-size="22">0,62597</text>
+<text x="34.0" y="221" text-anchor="start" fill="#18324a" font-size="21">50 %</text>
+<rect x="249" y="189" width="254" height="50" fill="#087669" fill-opacity="0.187"/>
+<text x="376.0" y="222" text-anchor="middle" fill="#18324a" font-size="22">0,62107</text>
+<rect x="507" y="189" width="254" height="50" fill="#087669" fill-opacity="0.343"/>
+<text x="634.0" y="222" text-anchor="middle" fill="#18324a" font-size="22">0,62504</text>
+<rect x="765" y="189" width="254" height="50" fill="#087669" fill-opacity="0.470"/>
+<text x="892.0" y="222" text-anchor="middle" fill="#18324a" font-size="22" font-weight="bold">0,62828</text>
+<text x="34.0" y="275" text-anchor="start" fill="#18324a" font-size="21">100 %</text>
+<rect x="249" y="243" width="254" height="50" fill="#087669" fill-opacity="0.341"/>
+<text x="376.0" y="276" text-anchor="middle" fill="#18324a" font-size="22">0,62500</text>
+<rect x="507" y="243" width="254" height="50" fill="#087669" fill-opacity="0.452"/>
+<text x="634.0" y="276" text-anchor="middle" fill="#18324a" font-size="22">0,62781</text>
+<rect x="765" y="243" width="254" height="50" fill="#087669" fill-opacity="0.365"/>
+<text x="892.0" y="276" text-anchor="middle" fill="#18324a" font-size="22">0,62561</text>
+</g>
+</svg>

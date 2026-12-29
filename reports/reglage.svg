@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="402" viewBox="0 0 1056 402" role="img" aria-labelledby="titre description">
+<title id="titre">Variation du C-index par rapport à λ = 1</title>
+<desc id="description">Variations du C-index de Cox ridge par rapport à la pénalité fixe de 1. Grille. Écart externe de −0,00245. Écart interne de +0,00310. Tirage aléatoire. Écart externe de −0,00267. Écart interne de +0,00310. Optuna TPE. Écart externe de −0,00185. Écart interne de +0,00306. Grille incluant 1. Écart externe de −0,00166. Écart interne de +0,00314. Avec tolérance. Écart externe de −0,00239. Écart interne de +0,00279.</desc>
+<rect x="1" y="1" width="1054" height="400" rx="16" fill="#f8fafc" stroke="#d0dbe5" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34.0" y="47" text-anchor="start" fill="#18324a" font-size="26" font-weight="bold">Variation du C-index par rapport à λ = 1</text>
+<path d="M34 73h988" stroke="#d0dbe5"/>
+<text x="34.0" y="114" text-anchor="start" fill="#476074" font-size="19" font-weight="bold">Recherche</text>
+<text x="409.0" y="114" text-anchor="middle" fill="#a14e1f" font-size="20" font-weight="bold">Évaluation externe</text>
+<text x="812.0" y="114" text-anchor="middle" fill="#087669" font-size="20" font-weight="bold">Sélection interne</text>
+<text x="608.0" y="114" text-anchor="middle" fill="#476074" font-size="18">0</text>
+<path d="M608 130V374" stroke="#476074" stroke-width="2"/>
+<text x="34.0" y="161" text-anchor="start" fill="#18324a" font-size="21">Grille</text>
+<path d="M608 154H387.2" stroke="#a14e1f" stroke-width="20"/>
+<text x="373.2" y="161" text-anchor="end" fill="#a14e1f" font-size="20" font-weight="bold">−0,00245</text>
+<path d="M608 154H887.2" stroke="#087669" stroke-width="20"/>
+<text x="901.2" y="161" text-anchor="start" fill="#087669" font-size="20" font-weight="bold">+0,00310</text>
+<text x="34.0" y="210" text-anchor="start" fill="#18324a" font-size="21">Tirage aléatoire</text>
+<path d="M608 203H368.0" stroke="#a14e1f" stroke-width="20"/>
+<text x="354.0" y="210" text-anchor="end" fill="#a14e1f" font-size="20" font-weight="bold">−0,00267</text>
+<path d="M608 203H887.1" stroke="#087669" stroke-width="20"/>
+<text x="901.1" y="210" text-anchor="start" fill="#087669" font-size="20" font-weight="bold">+0,00310</text>
+<text x="34.0" y="259" text-anchor="start" fill="#18324a" font-size="21">Optuna TPE</text>
+<path d="M608 252H441.1" stroke="#a14e1f" stroke-width="20"/>
+<text x="427.1" y="259" text-anchor="end" fill="#a14e1f" font-size="20" font-weight="bold">−0,00185</text>
+<path d="M608 252H883.1" stroke="#087669" stroke-width="20"/>
+<text x="897.1" y="259" text-anchor="start" fill="#087669" font-size="20" font-weight="bold">+0,00306</text>
+<text x="34.0" y="308" text-anchor="start" fill="#18324a" font-size="21">Grille incluant 1</text>
+<path d="M608 301H458.2" stroke="#a14e1f" stroke-width="20"/>
+<text x="444.2" y="308" text-anchor="end" fill="#a14e1f" font-size="20" font-weight="bold">−0,00166</text>
+<path d="M608 301H891.0" stroke="#087669" stroke-width="20"/>
+<text x="905.0" y="308" text-anchor="start" fill="#087669" font-size="20" font-weight="bold">+0,00314</text>
+<text x="34.0" y="357" text-anchor="start" fill="#18324a" font-size="21">Avec tolérance</text>
+<path d="M608 350H392.9" stroke="#a14e1f" stroke-width="20"/>
+<text x="378.9" y="357" text-anchor="end" fill="#a14e1f" font-size="20" font-weight="bold">−0,00239</text>
+<path d="M608 350H858.8" stroke="#087669" stroke-width="20"/>
+<text x="872.8" y="357" text-anchor="start" fill="#087669" font-size="20" font-weight="bold">+0,00279</text>
+</g>
+</svg>

@@ -1,290 +1,900 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass{article}
 
-\usepackage[utf8]{inputenc}
-% Computer Modern par défaut, avec l'encodage T1 pour le français.
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
-\usepackage[margin=2.35cm,top=2.15cm,bottom=2.25cm,footskip=1.05cm]{geometry}
 \usepackage{amsmath}
-\usepackage{microtype,booktabs,titlesec,titletoc,fancyhdr,tikz}
-\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{babel,plotmarks}
+% Ces couleurs servent uniquement aux figures.
+\definecolor{bleu}{HTML}{355B91}
+\definecolor{vert}{HTML}{087769}
+\definecolor{ocre}{HTML}{B45820}
+\usepackage[hidelinks,linktoc=all,pdfusetitle]{hyperref}
 
-\definecolor{encre}{HTML}{18324A}
-\definecolor{gris}{HTML}{495F71}
-\definecolor{vert}{HTML}{08685D}
-\definecolor{bleu}{HTML}{38569E}
-\definecolor{filet}{HTML}{C8D6DF}
-\hypersetup{
-  pdftitle={Analyse de survie dans le cancer du sein},
-  pdfsubject={Risque de progression ou de décès après 99 jours de suivi},
-  pdfauthor={Yann MOUSSU},
-  pdflang={fr-FR},
-  colorlinks=true,linktoc=all,linkcolor=encre,urlcolor=vert,citecolor=vert
-}
-\newcommand{\projet}{https://github.com/yannmoussu/breast-cancer-progression-prediction}
-\newcommand{\concours}{https://www.kaggle.com/competitions/novartis-breastcancer}
-\newcommand{\score}[1]{\ensuremath{0{,}#1}}
-\newcommand{\gain}[1]{\ensuremath{+0{,}#1}}
-\newcommand{\sujet}[1]{\textbf{\textcolor{encre}{#1}}}
-\setlength{\parindent}{0pt}
-\linespread{1.10}
-\setlength{\parskip}{6pt}
-\setlength{\emergencystretch}{1em}
-\renewcommand{\arraystretch}{1.23}
-\titlecontents{section}[2em]
-  {\addvspace{1.25\baselineskip}\large}
-  {\contentslabel{2em}}{}
-  {\hspace{.8em}\titlerule*[.8em]{.}\hspace{.8em}\contentspage}
-\titlecontents{subsection}[4.8em]
-  {\addvspace{.36\baselineskip}}
-  {\contentslabel{2.8em}}{}
-  {\hspace{.8em}\titlerule*[.8em]{.}\hspace{.8em}\contentspage}
-\titleformat{\subsection}{\normalfont\bfseries\color{encre}}
-  {\textcolor{vert}{\thesubsection}}{.65em}{}
-\titlespacing*{\subsection}{0pt}{17pt}{4pt}
-\titleformat{\section}{\normalfont\large\bfseries\color{encre}}
-  {\textcolor{vert}{\thesection}}{.65em}{}
-\titlespacing*{\section}{0pt}{15pt}{5pt}
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{.35pt}
-\fancyfoot[L]{\small\color{gris}Yann MOUSSU\quad · \quad Analyse de survie dans le cancer du sein}
-\fancyfoot[R]{\small\color{gris}\thepage}
-\raggedbottom
-
-\title{\textbf{\color{encre}Analyse de survie dans le cancer du sein}\\[.35em]
-  \large Risque de progression ou de décès après 99 jours de suivi}
+\title{Analyse de survie dans le cancer du sein}
 \author{Yann MOUSSU}
 \date{Décembre 2026}
 
 \begin{document}
-\renewcommand{\abstractname}{\large Résumé}
-\renewcommand{\contentsname}{Plan}
-\thispagestyle{empty}
 \pdfbookmark[1]{Résumé}{resume}
-\vspace*{\stretch{2}}
-\makeatletter
-\begin{center}
-  {\LARGE\@title\par}
-  \vspace{1.1em}
-  {\large\@author\par}
-  {\normalsize\color{gris}\@date\par}
-\end{center}
-\makeatother
+\maketitle
 
-\vspace{2.4em}
 \begin{abstract}
-\large\hyphenpenalty=5000
-\noindent Après 99 jours sans événement, quels patients connaîtront le plus tôt une
-progression ou un décès ? Cette étude combine deux approches sur un registre
-de 1\,146 patients. CatBoost apprend un score de risque à l'aide d'arbres
-de décision. Un modèle à temps accéléré estime le temps résiduel
-avant l'événement.
+Après 99 jours de suivi sans événement, peut-on classer les patients selon
+la précocité d'une progression du cancer du sein ou d'un décès ?
+L'étude porte sur 1\,146 patients d'un registre, dont 540 ont une durée
+de suivi censurée à droite. Dix modèles de survie sont comparés sur les
+mêmes partitions, avec cinq répétitions d'une validation croisée à cinq plis.
 
-Leur combinaison par les rangs atteint un indice de concordance de \score{64561}
-en validation croisée, contre \score{64113} pour les arbres seuls. Le gain
-apparaît dans les cinq répétitions, mais son intervalle de confiance
-inclut zéro. L'absence d'historique médicamenteux fragilise le classement.
-Le transfert à un essai clinique reste à évaluer séparément.
+Remplacer les dernières mesures disponibles par des résumés du suivi et
+des antécédents améliore le classement de neuf modèles sur dix. Pour
+le modèle de Cox régularisé, trois méthodes de recherche d'hyperparamètres
+améliorent le critère interne de sélection, puis obtiennent un score
+inférieur à celui d'une pénalité fixe sur les plis externes.
+
+La combinaison des rangs de CatBoost et d'un modèle à temps accéléré
+de Student atteint un indice de concordance de 0,64561, contre 0,64113
+pour CatBoost seul. L'intervalle de confiance du gain inclut zéro.
+Masquer l'historique médicamenteux ramène la concordance à 0,63532.
+L'évaluation du transfert vers un essai clinique reste ouverte.
 \end{abstract}
-\vspace*{\stretch{3}}
 
-\clearpage
-\pdfbookmark[1]{Plan}{plan}
-\vspace*{\stretch{2}}
+\newpage
+\pdfbookmark[1]{Table des matières}{sommaire}
 \tableofcontents
-\vspace*{\stretch{3}}
-
 \clearpage
-\section{Population et objectif}
 
-La compétition \href{\concours}{Novartis -- Breast Cancer Progression Prediction}
-fixe la date de prédiction au jour 99 (J99). L'étude inclut les patients encore suivis
-et sans événement à cette date. L'objectif est de les classer selon la précocité du premier
-événement ultérieur, progression de la maladie ou décès.
+\section{Population et critère de jugement}
 
-Le registre compte 606 événements observés et 540 durées censurées à droite. Dans ce dernier cas, la dernière date de
-suivi fournit une borne inférieure sur le temps jusqu'à l'événement. Assimiler l'arrêt du suivi à une progression modifierait artificiellement le classement.
+La compétition Novartis~\cite{novartis} fixe la date de prédiction au jour 99
+(J99). Les patients sont encore suivis et sans événement à cette date.
+Le critère est le premier événement ultérieur, progression de la maladie
+ou décès. Parmi les 1\,146 patients, on compte 606 événements et 540 durées
+censurées à droite. Une censure donne une borne inférieure sur la durée
+sans événement.
 
-\section{Résultats principaux}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[densely dashed] (2,.05) -- (2,2.50);
+  \node[above] at (2,2.50) {J99};
+  \foreach \y/\nom in {2/A,1.2/B,.4/C}{
+    \node[anchor=east] at (1.75,\y) {Patient \nom};
 
-L'indice de concordance (C-index) mesure la capacité à classer correctement les paires
-dont l'ordre est connu. Une valeur de \score{5} correspond en moyenne à un
-classement aléatoire. Le tableau compare les modèles sur les mêmes plis du registre.
+  }
+  \draw[bleu,very thick] (2,2) -- (6.28,2);
+  \fill[bleu] (6.28,2) circle (2.6pt);
+  \node[right] at (6.43,2) {Événement à J150};
+  \foreach \x/\y/\jour in {8.80/1.2/180,4.60/.4/130}{
+    \draw[vert,very thick] (2,\y) -- (\x,\y);
+    \draw[vert,very thick] (\x,\y-.12) -- (\x,\y+.12);
+    \node[right] at (\x+.06,\y) {Censure à J\jour};
+  }
+\end{tikzpicture}
+\caption{Trois trajectoires fictives. Seuls A et B sont comparables.
+Le suivi de C s'arrête avant l'événement de A.}
+\label{fig:censure}
+\end{figure}
 
-\begin{center}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Modèle & C-index & Écart-type & Kaggle public \\
-\midrule
-Cox régularisé, données jusqu'à J99 & \score{62890} & \score{00353} & \score{66} \\
-Temps accéléré, loi de Student & \score{63592} & \score{00228} & \score{67} \\
-CatBoost, objectif de Cox & \score{64113} & \score{00343} & -- \\
-\textbf{Combinaison des rangs 2/1} & \(\mathbf{0{,}64561}\) & \score{00281} & \(\mathbf{0{,}69}\) \\
-\bottomrule
-\end{tabular*}
-\end{center}
-{\small\color{gris}L'écart-type décrit les cinq moyennes de répétition.
-Les scores publics sont arrondis à deux décimales. Le tiret indique
-qu'aucun score public distinct n'est disponible pour ce modèle.\par}
+\subsection{Indice de concordance}
 
-\sujet{Deux populations.} Kaggle accorde le même poids au registre et à un essai
-clinique absent de l'entraînement. Le score public de \score{69} obtenu par la
-troisième soumission ne permet donc pas d'isoler la performance sur l'essai.
-
-\section{Comparer des durées censurées}
-
-Considérons trois dossiers fictifs. Le premier patient présente une progression
-à J150. Le deuxième est encore suivi sans événement à J180. Le troisième est
-perdu de vue à J130. On peut ordonner les deux premiers. Pour le troisième,
-les données restent compatibles avec un événement avant ou après J150.
-
-Pour calculer l'\href{https://pubmed.ncbi.nlm.nih.gov/7069920/}{indice de Harrell},
-on retient les paires dont le temps le plus court correspond à un événement.
-À temps égal, une paire événement-censure est comparable et une paire de deux
-événements est exclue. Dans une étude \(g\), avec \(N_g\) paires comparables,
+Une paire est comparable si le temps le plus court correspond à un événement.
+À temps égal, une paire événement--censure est retenue et deux événements
+simultanés sont écartés. Le patient présentant l'événement le plus tôt doit
+recevoir le risque le plus élevé. Pour une étude \(g\), l'indice de
+Harrell~\cite{harrell} s'écrit
 \[
-  C_g = \frac{N_{\text{concordantes}}+
-                 \tfrac{1}{2}N_{\text{risques égaux}}}{N_g},
-  \qquad
-  C_{\text{Kaggle}}=\frac{C_{\text{registre}}+C_{\text{essai}}}{2}.
+ C_g=\frac{N_{\text{concordantes}}+
+ \tfrac12 N_{\text{risques égaux}}}{N_{\text{comparables}}}.
 \]
-Une paire est concordante si le patient dont l'événement arrive en premier
-reçoit le score de risque le plus élevé. Chaque comparaison a lieu au sein
-d'une même étude. Le calcul local porte exclusivement sur le registre.
+Un ordre aléatoire donne en moyenne 0,5. Le score public est la moyenne des
+deux indices, celui du registre et celui d'un essai clinique absent de
+l'entraînement. Il ne permet pas d'isoler la performance sur l'essai.
 
+\begin{table}[htbp]
+\centering
+\caption{Résultats sur le registre et scores publics arrondis. L'écart-type
+est calculé sur les cinq moyennes de répétition.}
+\label{tab:scores}
+\smallskip
+\small
+\begin{tabular}{lrrr}
+\hline
+Modèle & Registre & Écart-type & Kaggle public \\
+\hline
+Cox régularisé à J99 & 0,62890 & 0,00353 & 0,66 \\
+Temps accéléré de Student & 0,63592 & 0,00228 & 0,67 \\
+CatBoost Cox & 0,64113 & 0,00343 & -- \\
+Combinaison des rangs 2/1 & 0,64561 & 0,00281 & 0,69 \\
+\hline
+\end{tabular}
+\end{table}
 \clearpage
-\section{De huit tables de suivi à deux scores complémentaires}
 
-Les mesures cliniques, les questionnaires et les antécédents de traitement
-proviennent de huit tables auxiliaires. Les observations disponibles jusqu'à J99
-sont résumées par patient. Les variables décrivent notamment la fréquence et
-la récence des traitements, les détériorations observées et la durée du suivi.
-L'identifiant sert aux jointures et au contrôle de l'unicité des dossiers.
-Les variables à prédire et les dates postérieures à J99 sont exclues des entrées.
+\section{Validation et suivi longitudinal}
 
-\subsection{Modèle de référence}
-Une régression de
-\href{https://doi.org/10.1111/j.2517-6161.1972.tb00899.x}{Cox}
-avec pénalité quadratique fournit un score linéaire de log-risque relatif.
+\subsection{Séparer le réglage de l'évaluation}
 
-Sur la même population à J99, les variables initiales et les antécédents
-donnent \score{62795}. Ajouter les effets indésirables, les modifications de
-dose et les traitements concomitants porte le score à \score{62890}.
-Le gain de \gain{00095} n'apparaît que dans trois répétitions sur cinq.
+Chaque patient est évalué une fois par répétition. On stratifie selon le
+statut d'événement et les terciles de durée au sein de chaque statut.
+Pour chaque pli, l'imputation et la standardisation sont ajustées sur
+l'apprentissage seul.
 
-\subsection{CatBoost Cox}
-Des arbres de faible profondeur apprennent des relations
-non linéaires entre les variables. L'objectif de Cox compare chaque événement
-aux patients qui sont encore à risque au même instant.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \foreach \i in {0,...,4}{
+    \filldraw[fill=bleu!13,draw=white] (2*\i,2) rectangle ++(2,.7);
+    \node at (2*\i+1,2.35) {Pli \the\numexpr\i+1\relax};
+  }
+  \filldraw[fill=ocre!24,draw=white] (8,2) rectangle ++(2,.7);
+  \node at (9,2.35) {Pli 5};
+  \node at (4,3.00) {Apprentissage externe};
+  \node at (9,3.00) {Test externe};
+  \draw[->] (3.99,1.98) -- (3.99,1.46);
+  \foreach \i in {0,1,2}{
+    \foreach \j in {0,1,2}{
+      \ifnum\i=\j \def\fond{vert!65}\else\def\fond{bleu!13}\fi
+      \filldraw[draw=white,fill=\fond] (2.66*\j,1.4-.35*\i) rectangle ++(2.66,-.35);
+    }
+  }
+  \draw[->] (9,1.96) -- (9,1.42);
+  \node[align=center] at (9,.95) {Évaluation\\unique};
+  \node at (4,0) {Trois rotations de validation interne};
+\end{tikzpicture}
+\caption{Sélection imbriquée pour Cox ridge et les poids du mélange.
+Les sous-plis verts guident le choix. Le pli orange mesure le résultat.}
+\label{fig:plis}
+\end{figure}
 
-Le modèle retenu comporte 170 arbres de profondeur deux, avec un taux d'apprentissage de \score{04}.
+\subsection{Que gagne-t-on avec les 99 premiers jours ?}
 
-\subsection{Temps accéléré (AFT)}
-Le second modèle décrit le logarithme du temps
-résiduel \(T-99\) par une fonction linéaire des variables et une erreur suivant
-une loi de Student à deux degrés de liberté.
+Les huit tables sont résumées par patient. On conserve la population à
+J99 et la même pénalité quadratique de 1 pour le modèle de Cox~\cite{cox}.
 
-Un événement contribue par la densité au temps observé et une censure par
-la probabilité de dépasser cette durée.
-Le signe de la prédiction est inversé pour qu'un score élevé indique un temps court.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node[anchor=west] at (0,4.35) {Bloc ajouté};
+  \node[anchor=east] at (4.72,4.35) {Taille};
+  \node[anchor=east] at (11.72,4.35) {C-index};
+  \foreach \x/\l in {5.2/610,6.45/615,7.7/620,8.95/625,10.2/630}{
+    \draw[black!15] (\x,.13) -- (\x,4.06);
+    \node[below] at (\x,.13) {\footnotesize 0,\l};
+  }
+  \foreach \i/\nom/\n/\val/\res in {
+    1/Mesures initiales/40/613.3746/{0,61337},
+    2/Antécédents/82/627.9514/{0,62795},
+    3/Sécurité/88/628.9018/{0,62890},
+    4/Dernières valeurs/106/625.9604/{0,62596},
+    5/Variations/124/625.3527/{0,62535},
+    6/Calendrier/159/621.8354/{0,62184},
+    7/Codes détaillés/422/614.1771/{0,61418}}{
+    \pgfmathsetmacro{\y}{4.36-.56*\i}
+    \node[anchor=west] at (0,\y) {V\i\ \nom};
+    \node[anchor=east] at (4.7,\y) {\n};
+    \draw[bleu!40,line width=1.6pt] (5.2,\y) -- ({5.2+(\val-610)/4},\y);
+    \fill[bleu] ({5.2+(\val-610)/4},\y) circle (2.2pt);
+    \node[anchor=east] at (11.72,\y) {\res};
+  }
+\end{tikzpicture}
+\caption{Ajouts cumulatifs. Taille avant codage et C-index sur 25~plis.}
+\label{fig:tempo}
+\end{figure}
 
-\subsection{Combinaison}
-Les deux scores ont des échelles différentes. Dans chaque
-pli de validation, on les convertit en rangs croissants, en attribuant aux
-ex æquo leur rang moyen.
+Les antécédents apportent 0,01458 (V2). Les effets indésirables, changements
+de dose et traitements concomitants ajoutent 0,00095 (V3), avec un gain dans
+trois répétitions sur cinq. Les dernières valeurs (V4) font baisser le score
+dans les cinq répétitions.
+\clearpage
 
-La prédiction finale applique la même opération séparément dans chaque étude du test. Le score de classement du patient \(i\) vaut
+\section{Comparaison de dix modèles}
+
+\subsection{Deux représentations des mêmes patients}
+
+V4 contient 106 variables. Le jeu enrichi conserve les 88 variables de V3
+et remplace les 18 dernières mesures disponibles à J99 par 14 indicateurs
+de détérioration, de durée des traitements, de diagnostic et de localisation.
+Les hyperparamètres restent fixes pour un modèle donné. Les dix modèles
+utilisent les mêmes plis.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[bleu,thick] (2,7.88) circle (2.5pt);
+  \node[anchor=west] at (2.12,7.88) {V4 (106 variables)};
+  \fill[vert] (6.36,7.88) rectangle ++(.15,.15);
+  \node[anchor=west] at (6.65,7.95) {Jeu enrichi (102 variables)};
+  \node[anchor=west] at (0,7.24) {Modèle};
+  \node[anchor=east] at (10.03,7.24) {V4};
+  \node[anchor=east] at (11.8,7.24) {Enrichi};
+  \foreach \x/\nom in {3.8/600,5.1/610,6.4/620,7.7/630}{
+    \draw[black!16] (\x,.34) -- (\x,6.9);
+    \node at (\x,7.24) {0,\nom};
+  }
+  \foreach \i/\nom/\a/\b/\ca/\cb in {
+    1/AFT de Student/625.5027/633.8453/{0,62550}/{0,63385},
+    2/CatBoost Cox/628.8564/632.8536/{0,62886}/{0,63285},
+    3/Cox ridge/625.9604/631.9980/{0,62596}/{0,63200},
+    4/Boosting de survie/623.4847/630.5505/{0,62348}/{0,63055},
+    5/Cox elastic net/625.0437/630.0818/{0,62504}/{0,63008},
+    6/Cox à noyau/622.9611/627.2220/{0,62296}/{0,62722},
+    7/XGBoost AFT/620.3381/626.2446/{0,62034}/{0,62624},
+    8/Forêt de survie/621.3859/625.4493/{0,62139}/{0,62545},
+    9/DeepSurv/607.7745/605.8390/{0,60777}/{0,60584},
+    10/DeepHit/599.3821/604.1062/{0,59938}/{0,60411}}{
+    \pgfmathsetmacro{\y}{7.22-.66*\i}
+    \pgfmathsetmacro{\xa}{3.8+(\a-600)*.13}
+    \pgfmathsetmacro{\xb}{3.8+(\b-600)*.13}
+    \node[anchor=west] at (0,\y) {\nom};
+    \draw[black!35,thick] (\xa,\y) -- (\xb,\y);
+    \draw[bleu,fill=white,thick] (\xa,\y) circle (2.3pt);
+    \fill[vert] (\xb-.07,\y-.07) rectangle ++(.14,.14);
+    \node[anchor=east] at (10.03,\y) {\ca};
+    \node[anchor=east] at (11.8,\y) {\cb};
+  }
+\end{tikzpicture}
+\caption{C-index moyen par modèle et représentation. Les lignes sont
+ordonnées selon le score obtenu avec les variables enrichies. Un déplacement
+vers la droite indique un meilleur classement.}
+\label{fig:benchmark}
+\end{figure}
+
+\subsection{La représentation change le classement}
+
+Neuf modèles sur dix progressent. L'AFT de Student gagne 0,00834
+par rapport à V4 et passe devant CatBoost de 0,00099 en moyenne. Cet avantage
+n'apparaît que dans deux répétitions sur cinq. Plusieurs groupes de variables
+changent ensemble, ce qui empêche d'attribuer le gain à un seul groupe.
+
+DeepSurv et DeepHit utilisent ici une couche cachée de 24 unités, un
+taux de désactivation de 25\,\% et respectivement 24 et 32 époques.
+Leurs scores décrivent ces réglages sur ce registre. Une autre architecture
+ou un autre budget d'entraînement pourrait modifier la comparaison.
+\clearpage
+
+\section{Contribution des groupes de variables}
+
+\subsection{Retraits un par un}
+
+Pour mesurer la dépendance à chaque groupe, on retire ses colonnes,
+puis on réentraîne le modèle sur les mêmes plis. Les deux références
+utilisent les 422 variables de V7. Leur C-index vaut 0,61418 pour Cox
+et 0,63033 pour CatBoost. Chaque case mesure
+\(\Delta C=C_{\text{après retrait}}-C_{\text{complet}}\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node[anchor=west] at (0,8.7) {Groupe retiré};
+  \node at (6.6,8.7) {Cox ridge};
+  \node at (9.6,8.7) {CatBoost Cox};
+  \foreach \i/\nom/\g/\d/\a/\b in {
+    1/Constantes vitales/vert!8/ocre!12/{+0,00121}/{$-$0,00403},
+    2/État fonctionnel (ECOG)/ocre!10/ocre!16/{$-$0,00268}/{$-$0,00644},
+    3/Électrocardiogramme/ocre!7/ocre!9/{$-$0,00047}/{$-$0,00204},
+    4/Questionnaire 1/vert!8/ocre!11/{+0,00122}/{$-$0,00324},
+    5/Questionnaire 2/ocre!9/ocre!8/{$-$0,00166}/{$-$0,00141},
+    6/Médicaments antérieurs/ocre!24/ocre!16/{$-$0,01212}/{$-$0,00688},
+    7/Radiothérapie/ocre!7/ocre!12/{$-$0,00050}/{$-$0,00376},
+    8/Chirurgie/vert!7/ocre!16/{+0,00066}/{$-$0,00684},
+    9/Variables cliniques/ocre!58/ocre!58/{$-$0,03420}/{$-$0,03422},
+    10/Antécédents et traitement initial/ocre!6/ocre!12/{$-$0,00016}/{$-$0,00421},
+    11/Sécurité/vert!8/ocre!11/{+0,00101}/{$-$0,00353},
+    12/Dernières valeurs/vert!7/ocre!13/{+0,00059}/{$-$0,00441},
+    13/Variations/ocre!8/ocre!14/{$-$0,00160}/{$-$0,00556},
+    14/Intervalles et récence/vert!8/ocre!12/{+0,00157}/{$-$0,00392},
+    15/Fréquences/vert!7/ocre!14/{+0,00056}/{$-$0,00541},
+    16/Absences/vert!7/ocre!14/{+0,00070}/{$-$0,00511},
+    17/Codes détaillés/vert!18/ocre!12/{+0,00766}/{$-$0,00366}}{
+    \pgfmathsetmacro{\y}{8.63-.48*\i}
+    \node[anchor=west] at (0,\y) {\nom};
+    \fill[\g] (5.14,\y-.226) rectangle (8.06,\y+.226);
+    \fill[\d] (8.14,\y-.226) rectangle (11.06,\y+.226);
+    \node at (6.6,\y) {\a};
+    \node at (9.6,\y) {\b};
+  }
+\end{tikzpicture}
+\caption{Effet du retrait sur le C-index. L'orange signale une perte,
+le vert un gain. L'intensité augmente avec l'amplitude de
+l'écart. Certains groupes se recouvrent, leurs effets ne s'additionnent pas.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Une même information peut aider ou pénaliser}
+
+Le retrait des variables cliniques réduit le score d'environ 0,034 pour
+les deux modèles, dans les 25 plis. Retirer l'historique médicamenteux
+fait perdre 0,01212 à Cox et 0,00688 à CatBoost.
+
+L'effet des codes détaillés change de signe selon le modèle.
+Les retirer améliore Cox de 0,00766 mais dégrade CatBoost de 0,00366.
+Les deux signes sont stables sur les cinq répétitions. La capacité des
+arbres à exploiter des interactions est une explication possible. Ces
+retraits ne suffisent pas à établir ce mécanisme.
+\clearpage
+
+\section{Régularisation et recherche sur grille}
+
+\subsection{Stabiliser les coefficients du modèle de Cox}
+
+Le modèle de Cox~\cite{cox} écrit le risque instantané sous la forme
+\[
+h(t\mid x)=h_0(t)\exp(x^\top\beta).
+\]
+Le risque de base \(h_0(t)\) varie dans le temps. À caractéristiques fixes,
+le rapport des risques de deux patients reste constant. Pour stabiliser
+les coefficients, on ajoute une pénalité à l'opposé du logarithme de la
+vraisemblance partielle.
+Pour le modèle elastic net~\cite{coxnet}, elle vaut
+\[
+ P(\beta)=\alpha\left(\rho\|\beta\|_1+
+          \frac{1-\rho}{2}\|\beta\|_2^2\right).
+\]
+La pénalité globale est contrôlée par \(\alpha\). La part \(\rho\) du
+terme en valeur absolue favorise les coefficients exactement nuls.
+À \(\rho=1\), on obtient le Lasso.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node at (6.65,4.42) {Pénalité globale \(\alpha\)};
+  \node[anchor=east] at (2.37,3.8) {Part L1};
+  \foreach \x/\etiquette in {3.85/015,6.65/025,9.45/050}{
+    \node at (\x,3.8) {0,\etiquette};
+  }
+  \foreach \y/\etiquette in {2.97/25,1.90/50,.83/100}{
+    \node[anchor=east] at (2.37,\y) {\etiquette\,\%};
+  }
+  \foreach \x/\y/\couleur/\note in {
+    3.85/2.97/8/{0,61783},
+    6.65/2.97/23/{0,62107},
+    9.45/2.97/46/{0,62597},
+    3.85/1.9/23/{0,62107},
+    6.65/1.9/42/{0,62504},
+    9.45/1.9/57/{0,62828},
+    3.85/0.83/42/{0,62500},
+    6.65/0.83/55/{0,62781},
+    9.45/0.83/44/{0,62561}}{
+    \fill[vert!\couleur] (\x-1.36,\y-.50) rectangle (\x+1.36,\y+.50);
+    \node at (\x,\y) {\note};
+  }
+  \draw[very thick,vert!65!black] (8.09,1.40) rectangle (10.81,2.40);
+\end{tikzpicture}
+\caption{Neuf réglages sur V4. Chaque case donne le C-index moyen sur
+25~plis externes. La teinte la plus foncée indique le score le plus élevé.}
+\label{fig:elastic}
+\end{figure}
+
+\subsection{Quel est l'écart entre les deux premiers réglages ?}
+
+Le meilleur couple observé, \(\alpha=0{,}05\) et \(\rho=0{,}5\), atteint
+0,62828. Il conserve en moyenne 38,8 coefficients non nuls sur 106.
+Le Lasso de pénalité 0,025 atteint 0,62781. L'elastic net le dépasse
+dans 15 plis sur 25 et dans chacune des cinq répétitions. Son avance
+varie de 0,00016 à 0,00083 selon la répétition. La moyenne des cinq
+différences appariées vaut 0,00047 et leur écart-type 0,00026.
+
+La grille réunit deux références antérieures et sept réglages réévalués
+après des problèmes de convergence. Les sept derniers suivent un chemin
+décroissant \(4\alpha,2\alpha,\alpha\). Seul le résultat à \(\alpha\) est
+retenu. Les deux références utilisent ce chemin en cas d'erreur numérique.
+Le meilleur score de cette grille reste exploratoire.
+\clearpage
+
+\section{Le réglage résiste-t-il à la validation ?}
+
+\subsection{Huit pénalités pour le modèle de Cox ridge}
+
+Dans chacun des 25 plis externes, la recherche sur grille (\emph{grid search})
+compare huit pénalités sur trois sous-plis, soit 600 évaluations internes.
+On espace les \(\log_{10}\lambda\) de $-2$ à $2$, puis on réajuste le modèle
+à la meilleure valeur interne.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+  \foreach \y/\nom in {0/59,1/63,2/67,3/71}{
+    \draw[black!14] (1.36,\y) -- (11.57,\y);
+    \node[anchor=east] at (1.30,\y) {0,\nom};
+  }
+  \draw[bleu,thick] (1.4,3.72) -- (2.24,3.72);
+  \fill[bleu] (1.82,3.72) circle (1.6pt);
+  \node[anchor=west] at (2.31,3.72) {Apprentissage};
+  \draw[vert,thick,dashed] (6.28,3.72) -- (7.12,3.72);
+  \fill[vert] (6.64,3.66) rectangle ++(.12,.12);
+  \node[anchor=west] at (7.19,3.72) {Validation interne};
+  \begin{scope}[yshift=-14.75cm,y=25cm]
+    \draw[bleu,thick] plot[mark=*,mark size=1.6pt] coordinates {
+      (1.70,0.7128064) (3.05,0.7122090) (4.40,0.7102751) (5.75,0.7045022) (7.10,0.6907650) (8.45,0.6729592) (9.80,0.6619397) (11.15,0.6577620)};
+    \draw[vert,thick,dashed] plot[mark=square*,mark size=1.8pt] coordinates {
+      (1.70,0.5984647) (3.05,0.6019725) (4.40,0.6085779) (5.75,0.6174335) (7.10,0.6230736) (8.45,0.6227152) (9.80,0.6200632) (11.15,0.6186462)};
+  \end{scope}
+  \node[anchor=east] at (1.12,-.32) {$\lambda$};
+  \node[anchor=east] at (1.12,-.79) {Choix};
+  \foreach \i/\val/\n in {0/{0,01}/0,1/{0,037}/0,2/{0,139}/0,3/{0,518}/2,4/{1,93}/13,5/{7,20}/9,6/{26,83}/1,7/{100}/0}{
+    \node at (1.7+1.35*\i,-.32) {\val};
+    \node at (1.7+1.35*\i,-.79) {\n};
+  }
+\end{tikzpicture}
+\caption{C-index sur V4 et nombre de sélections sur 25 plis externes.
+La grille initiale ne contient pas la pénalité 1.}
+\label{fig:lambda}
+\end{figure}
+
+\subsection{Grille, tirage aléatoire et Optuna}
+
+Le tirage aléatoire explore le même domaine en huit essais. Optuna (TPE)
+reprend les trois premiers tirages puis adapte sa recherche. Un premier
+contrôle remplace 0,518 par 1. Le second conserve 1 si son déficit interne
+sur cette grille ne dépasse pas 0,002.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node at (4.11,3.20) {Interne};
+  \node at (6.28,3.20) {Externe};
+  \node at (9.63,3.20) {Écarts à $\lambda=1$};
+  \draw[black!55] (9.45,.05) -- (9.45,2.93);
+  \foreach \i/\nom/\inval/\extval/\l/\r in {
+    1/Grille/{+0,00310}/{$-$0,00245}/-1.4723/1.8615,
+    2/Aléatoire/{+0,00310}/{$-$0,00267}/-1.5999/1.8608,
+    3/Optuna TPE/{+0,00306}/{$-$0,00185}/-1.1123/1.8340,
+    4/Grille avec 1/{+0,00314}/{$-$0,00166}/-0.9987/1.8867,
+    5/Avec tolérance/{+0,00279}/{$-$0,00239}/-1.4342/1.6722}{
+    \pgfmathsetmacro{\y}{3.24-.58*\i}
+    \node[anchor=west] at (0,\y) {\nom};
+    \node[vert] at (4.11,\y) {\inval};
+    \node[ocre] at (6.28,\y) {\extval};
+    \fill[ocre] (9.45,\y-.108) rectangle (9.45+\l,\y+.108);
+    \fill[vert] (9.45,\y-.108) rectangle (9.45+\r,\y+.108);
+  }
+\end{tikzpicture}
+\caption{Gain par rapport à la pénalité fixe. Les cinq procédures progressent
+sur les sous-plis de sélection et reculent sur les plis externes.}
+\label{fig:optimisation}
+\end{figure}
+
+La grille gagne 0,00310 en interne. Choisir le maximum favorise aussi
+les réglages avantagés par le hasard du découpage~\cite{varma}. Sur les
+plis externes, la concordance passe de 0,62596 à 0,62351.
+\clearpage
+
+\section{Réglage des arbres de décision}
+
+\subsection{Une grille ciblée de six configurations}
+
+CatBoost~\cite{catboost} additionne des arbres ajustés successivement.
+L'objectif de Cox compare chaque événement aux personnes encore à risque
+au même instant. On fait varier la profondeur des arbres, leur nombre, le
+taux d'apprentissage et la pénalité des feuilles sur les 102 variables enrichies.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \foreach \x/\nom in {.62/Prof.,2/Arbres,3.52/Taux,4.76/L2,11.02/C-index}{
+    \node at (\x,4.07) {\nom};
+  }
+  \foreach \x/\v in {5.7/628,7.1/630,8.5/632,9.9/634}{
+    \draw[black!15] (\x,.20) -- (\x,3.78);
+    \node[font=\footnotesize] at (\x,4.07) {0,\v};
+  }
+  \foreach \i/\prof/\nb/\taux/\pen/\cval/\nom in {
+    1/1/200/{0,050}/4/632.8452/{0,63285},
+    2/1/430/{0,040}/8/632.4547/{0,63245},
+    3/2/170/{0,040}/6/634.4068/{0,63441},
+    4/3/140/{0,040}/4/632.8536/{0,63285},
+    5/4/150/{0,035}/8/631.4614/{0,63146},
+    6/5/120/{0,030}/20/628.6560/{0,62866}}{
+    \pgfmathsetmacro{\y}{4.08-.59*\i}
+    \node at (.62,\y) {\prof};
+    \node at (2,\y) {\nb};
+    \node at (3.52,\y) {\taux};
+    \node at (4.76,\y) {\pen};
+    \node at (11.02,\y) {\nom};
+    \draw[bleu!38,line width=1.5pt] (5.7,\y) -- ({5.7+(\cval-628)*.7},\y);
+    \fill[bleu] ({5.7+(\cval-628)*.7},\y) circle (2.1pt);
+  }
+\end{tikzpicture}
+\caption{Six combinaisons testées sur la même représentation. Plusieurs
+réglages varient à la fois. On ne peut pas attribuer les écarts à la
+profondeur seule.}
+\label{fig:arbres}
+\end{figure}
+
+\subsection{Réglage ou changement des variables ?}
+
+La référence à 140 arbres obtient 0,63285. Le passage à 170 arbres
+de profondeur deux, au taux de 0,04 avec une pénalité de 6, donne
+0,63441. À réglage fixe, on résume ensuite l'historique médicamenteux,
+puis on retire les mesures brutes de J0.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \foreach \x/\v in {5/632,6.6/635,8.2/638,9.8/641}{
+    \node[font=\footnotesize] at (\x,2.93) {0,\v};
+    \draw[black!15] (\x,.15) -- (\x,2.68);
+  }
+  \foreach \i/\nom/\val/\res in {
+    1/Référence/632.854/{0,63285},
+    2/Réglage/634.407/{0,63441},
+    3/Historique résumé/639.163/{0,63916},
+    4/Retrait des niveaux J0/641.127/{0,64113}}{
+    \pgfmathsetmacro{\y}{2.92-.62*\i}
+    \node[anchor=west] at (0,\y) {\nom};
+    \node[anchor=east] at (11.72,\y) {\res};
+    \draw[vert!45,line width=1.8pt] (5,\y) -- ({5+(\val-632)*.53333},\y);
+    \fill[vert] ({5+(\val-632)*.53333},\y) circle (2.3pt);
+  }
+\end{tikzpicture}
+\caption{Passage du modèle de référence au composant retenu. Les
+modifications des variables apportent 0,00672 après le réglage.}
+\label{fig:etapes}
+\end{figure}
+
+En gardant les 75 variables finales et tous les autres paramètres fixes,
+les profondeurs 1, 2 et 3 donnent respectivement 0,63851, 0,64113 et 0,63861.
+Cette comparaison isole la profondeur sur ce jeu de variables.
+\clearpage
+
+\section{Temps accéléré et combinaison des rangs}
+
+\subsection{Modéliser la durée restante}
+
+Le modèle à temps accéléré (AFT) décrit la durée résiduelle
+\(T-99\) par \(\log(T-99)=b+x^\top\beta+\sigma\varepsilon\), où
+\(\varepsilon\) suit une loi de Student à \(\nu\) degrés de liberté.
+Un événement contribue à la vraisemblance par la densité au temps observé,
+une censure par la probabilité de dépasser cette durée. Le signe du
+prédicteur est inversé pour qu'un score élevé indique un temps court.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \foreach \x/\nom in {.74/{$\nu$},2.12/{$\sigma$},3.54/{L2},11.02/C-index}{
+    \node at (\x,5.27) {\nom};
+  }
+  \foreach \x/\v in {4.65/620,6.40/625,8.15/630,9.90/635}{
+    \draw[black!15] (\x,.27) -- (\x,4.97);
+    \node[font=\footnotesize] at (\x,5.27) {0,\v};
+  }
+  \foreach \i/\nuval/\sig/\pen/\cval/\nom in {
+    1/2/{0,65}/{0,10}/620.9962/{0,62100},
+    2/2/{1,00}/{0,10}/626.0846/{0,62608},
+    3/2/{1,00}/{0,50}/633.8453/{0,63385},
+    4/2/{1,00}/{2,00}/633.1601/{0,63316},
+    5/2/{1,50}/{0,10}/629.0637/{0,62906},
+    6/3/{0,80}/{0,25}/629.3065/{0,62931},
+    7/5/{1,00}/{0,50}/634.5300/{0,63453},
+    8/10/{1,20}/{0,25}/631.7151/{0,63172}}{
+    \pgfmathsetmacro{\y}{5.27-.59*\i}
+    \node at (.74,\y) {\nuval};
+    \node at (2.12,\y) {\sig};
+    \node at (3.54,\y) {\pen};
+    \node at (11.02,\y) {\nom};
+    \draw[vert!45,line width=1.5pt] (4.65,\y) -- ({4.65+(\cval-620)*.35},\y);
+    \fill[vert] ({4.65+(\cval-620)*.35},\y) circle (2.3pt);
+  }
+\end{tikzpicture}
+\caption{Huit réglages sur 102 variables. Les trois lignes à \(\nu=2\)
+et \(\sigma=1\) comparent la pénalité L2 à paramètres inchangés.}
+\label{fig:aft}
+\end{figure}
+
+À échelle et degrés de liberté fixes, augmenter la pénalité de 0,1 à 0,5
+apporte 0,00776. La porter à 2 fait perdre 0,00069. La meilleure ligne de
+cette grille atteint 0,63453. Le composant retenu conserve \(\nu=2\),
+\(\sigma=1\) et L2 de 0,5, mais retire les mesures brutes initiales.
+Avec 84 variables, son C-index atteint 0,63592.
+
+\subsection{Combiner des échelles différentes}
+
+Dans chaque pli, les risques des deux modèles sont convertis en rangs
+croissants. Les ex æquo reçoivent leur rang moyen. En soumission, le
+classement est effectué séparément dans chaque étude. Le score est
 \[
   S_i = 2\,\operatorname{rang}(r_{i,\mathrm{CatBoost}})
       + \operatorname{rang}(r_{i,\mathrm{AFT}}).
 \]
-Ce score fournit un ordre relatif. Il ne donne pas une probabilité individuelle
-de progression à une échéance donnée.
-\newpage
-\section{Stabilité de la comparaison}
+Les rangs empêchent le modèle dont les valeurs sont les plus dispersées
+de dominer par sa seule échelle. Le résultat exprime un ordre relatif et
+ne fournit pas une probabilité individuelle.
+\clearpage
 
-Les 252 configurations évaluées sur le registre utilisent cinq répétitions de
-cinq plis. Chaque découpage équilibre le statut d'événement et les terciles de
-durée au sein de chaque statut. Les paramètres de prétraitement sont estimés
-sur la partie apprentissage du pli. Chaque point ci-dessous donne la moyenne
-arithmétique des cinq C-index de validation d'une répétition.
+\section{Stabilité de l'ensemble}
 
-\begin{center}
+\subsection{Un gain modeste sur les mêmes patients}
+
+Le mélange pondéré atteint 0,64561 contre 0,64113 pour CatBoost seul.
+Il progresse dans 24 plis sur 25. Chaque répétition réutilise les mêmes
+patients. Les 25 scores ne sont donc pas indépendants.
+
+\begin{figure}[htbp]
+\centering
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
-  \fill[bleu] (0.25,3.54) circle (2.6pt);
-  \node[anchor=west] at (.48,3.54) {CatBoost Cox};
-  \fill[vert] (4.38,3.54) ++(0,.12) -- ++(.12,-.12) -- ++(-.12,-.12) -- ++(-.12,.12) -- cycle;
-  \node[anchor=west] at (4.61,3.54) {CatBoost et AFT};
-  \node[anchor=east,text=vert] at (15.8,3.54) {\textbf{Gain moyen \gain{00448}}};
-  \node[anchor=west,text=gris] at (0,2.95) {Répétition};
-  \node[anchor=east,text=gris] at (15.8,2.95) {Gain};
-  \foreach \x/\etiquette in {2.65/636,5.25/640,7.85/644,10.45/648,13.05/652} {
-    \draw[filet] (\x,.10) -- (\x,2.63);
-    \node[text=gris] at (\x,2.95) {\score{\etiquette}};
+  \draw[bleu,thick] (1.1,4.2) circle (2.4pt);
+  \node[anchor=west] at (1.27,4.2) {CatBoost Cox};
+  \fill[vert] (5.0,4.13) rectangle ++(.14,.14);
+  \node[anchor=west] at (5.35,4.2) {CatBoost et AFT};
+  \node[anchor=west] at (0,3.55) {Série};
+  \node[anchor=east] at (11.52,3.55) {Gain};
+  \foreach \x/\v in {1.8/636,3.65/640,5.5/644,7.35/648,9.20/652}{
+    \draw[black!15] (\x,.1) -- (\x,3.26);
+    \node[font=\footnotesize] at (\x,3.55) {0,\v};
   }
-  % Axes en millièmes de C-index, origine à 0,636.
-  \foreach \i/\a/\b/\d in {
-    1/640.654/644.175/00352,
-    2/646.244/650.327/00408,
-    3/637.135/643.025/00589,
-    4/639.293/644.884/00559,
-    5/642.311/645.628/00332} {
-    \pgfmathsetmacro{\y}{2.90-.515*\i}
-    \pgfmathsetmacro{\xa}{2.65+(\a-636)*.65}
-    \pgfmathsetmacro{\xb}{2.65+(\b-636)*.65}
-    \node at (.87,\y) {\i};
-    \draw[filet,densely dotted] (2.65,\y) -- (13.05,\y);
-    \draw[gris!55,line width=1.3pt] (\xa,\y) -- (\xb,\y);
-    \fill[bleu] (\xa,\y) circle (2.6pt);
-    \fill[vert] (\xb,\y) ++(0,.12) -- ++(.12,-.12) -- ++(-.12,-.12) -- ++(-.12,.12) -- cycle;
-    \node[anchor=east,text=vert] at (15.8,\y) {\gain{\d}};
+  \foreach \i/\a/\b/\delta in {
+    1/640.6542/644.1750/{+0,00352},
+    2/646.2440/650.3266/{+0,00408},
+    3/637.1352/643.0253/{+0,00589},
+    4/639.2927/644.8836/{+0,00559},
+    5/642.3106/645.6276/{+0,00332}}{
+    \pgfmathsetmacro{\y}{3.56-.63*\i}
+    \pgfmathsetmacro{\xa}{1.8+(\a-636)*.4625}
+    \pgfmathsetmacro{\xb}{1.8+(\b-636)*.4625}
+    \node at (.52,\y) {\i};
+    \draw[black!35,thick] (\xa,\y) -- (\xb,\y);
+    \draw[bleu,fill=white,thick] (\xa,\y) circle (2.3pt);
+    \fill[vert] (\xb-.07,\y-.07) rectangle ++(.14,.14);
+    \node[anchor=east] at (11.52,\y) {\delta};
   }
 \end{tikzpicture}
-\end{center}
+\caption{Comparaison appariée. Chaque ligne résume une répétition de
+cinq plis. Le gain moyen est de 0,00448.}
+\label{fig:paire}
+\end{figure}
 
-L'ensemble dépasse CatBoost dans 24 plis sur 25. Les mêmes patients reviennent
-dans chaque répétition, ce qui rend ces scores dépendants. Un bootstrap apparié
-de 1\,200 tirages de patients, à prédictions fixées, situe l'intervalle à 95\,\%
-du gain entre \(-0{,}00002\) et \(\gain{00885}\). Cet intervalle inclut zéro
-et ne tient pas compte de l'incertitude liée au choix des modèles.
+Un bootstrap apparié de 1\,200 tirages de patients avec remise donne
+un intervalle à 95\,\% de \(-0{,}00002\) à \(+0{,}00885\).
+La section~\ref{sec:incertitude} explique pourquoi cet intervalle inclut zéro
+malgré la régularité des gains.
 
-Une seconde procédure choisit les groupes de variables et les poids dans
-trois sous-plis de chaque ensemble d'apprentissage. Le C-index sur les plis externes atteint
-\score{64434}. Le choix initial des candidats reste influencé par les essais
-réalisés sur le registre.
+\subsection{Faut-il réestimer les poids ?}
 
-\section{Résistance à un suivi incomplet}
+Trois sous-plis comparent deux représentations par modèle et cinq poids
+pour CatBoost. Sur les 20 combinaisons, 16 donnent des règles distinctes
+car un poids nul rend la représentation correspondante sans effet.
 
-Deux simulations retirent des informations avant le calcul des variables
-de validation, sans réentraîner les modèles. La première retire les cinq
-tables de visites, y compris les mesures à J0. La seconde retire la table
-des traitements antérieurs.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[black!35] (0,0) -- (10.6,0);
+  \foreach \x/\nom/\n in {1/0/0,3.15/{1/3}/2,5.3/{1/2}/10,7.45/{2/3}/12,9.6/1/1}{
+    \fill[bleu!80] (\x-.55,0) rectangle (\x+.55,\n*.122);
+    \node[above] at (\x,\n*.122) {\n};
+    \node[below] at (\x,0) {\nom};
+  }
+\end{tikzpicture}
+\caption{Nombre de choix de chaque poids de CatBoost dans les 25 plis
+externes. Le complément revient à l'AFT.}
+\label{fig:poids}
+\end{figure}
 
-\begin{center}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Combinaison des rangs & Données usuelles & Sans visites & Sans traitements antérieurs \\
-\midrule
-Poids égaux & \score{64558} & \score{64095} & \score{63271} \\
-\textbf{Poids 2/1} & \score{64561} & \score{64015} & \score{63532} \\
-Poids adaptatifs & \score{64731} & \score{64227} & \score{63561} \\
-\bottomrule
-\end{tabular*}
-\end{center}
+Le gain interne de 0,00094 sur l'ensemble fixe devient une perte de
+0,00127 sur les plis externes. Le score de cette procédure atteint 0,64434.
+\clearpage
 
-Les deux pondérations fixes donnent des scores très proches. Le poids double accordé
-à CatBoost limite la baisse en l'absence de traitements antérieurs. Une variante
-exploratoire utilise CatBoost seul si cette table est vide pour le patient et
-des poids égaux sinon. Son avance moyenne de \gain{00170} reste à confirmer
-sur une autre cohorte.
+\section{Robustesse à un changement de suivi}
 
-\sujet{Conclusion.} Sur le registre, le gain de l'ensemble reste modeste.
-La prochaine évaluation devrait mesurer sa concordance dans une cohorte indépendante
-et vérifier sa sensibilité au mode de recueil des traitements antérieurs.
+\subsection{Retirer des informations à la prédiction}
 
-{\small\color{gris}\href{\projet}{Dépôt du projet}\quad · \quad
-\href{\projet/blob/main/reports/scores.csv}{Scores par pli}\quad · \quad
-\href{\projet/blob/main/reports/validation.md}{Protocole de validation}\par}
+Les retraits de la section~4 modifiaient l'apprentissage. Ici, les modèles
+restent fixes. On retire des lignes dans les tables de validation avant de
+calculer les variables. Le premier scénario supprime les cinq tables de
+visites, y compris les mesures à J0. Le second masque l'historique
+médicamenteux. Radiothérapie, chirurgie et traitements concomitants
+restent accessibles.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node[anchor=west] at (0,4.77) {Modèle};
+  \node at (4.72,4.77) {Référence};
+  \node[align=center] at (7.4,4.77) {Sans\\visites};
+  \node[align=center] at (10.08,4.77) {Sans historique\\médicamenteux};
+  \foreach \i/\nom/\a/\b/\c/\p/\q/\r in {
+    1/AFT de Student/{0,63592}/{0,63316}/{0,61513}/41/36/6,
+    2/CatBoost Cox/{0,64113}/{0,63479}/{0,63561}/50/39/40,
+    3/Poids égaux/{0,64558}/{0,64095}/{0,63271}/57/49/36,
+    4/{Poids 2/1}/{0,64561}/{0,64015}/{0,63532}/57/48/40,
+    5/Poids adaptatifs/{0,64731}/{0,64227}/{0,63561}/60/51/40}{
+    \pgfmathsetmacro{\y}{4.61-.82*\i}
+    \node[anchor=west] at (0,\y) {\nom};
+    \fill[vert!\p] (3.41,\y-.38) rectangle (6.03,\y+.38);
+    \fill[vert!\q] (6.09,\y-.38) rectangle (8.71,\y+.38);
+    \fill[vert!\r] (8.77,\y-.38) rectangle (11.39,\y+.38);
+    \node at (4.72,\y) {\a};
+    \node at (7.40,\y) {\b};
+    \node at (10.08,\y) {\c};
+  }
+\end{tikzpicture}
+\caption{C-index moyen après masquage. Les cellules les plus foncées
+correspondent aux meilleurs classements sur une échelle commune.}
+\label{fig:manquants}
+\end{figure}
+
+Sans historique médicamenteux, le score baisse de 0,02079 pour l'AFT et
+de 0,00552 pour CatBoost. L'ensemble 2/1 perd 0,01028 sans ce bloc et
+0,00546 sans les visites. Dans les deux cas, le score diminue sur chacune
+des cinq répétitions.
+
+\subsection{Un compromis entre deux modes de recueil}
+
+Les pondérations égales et 2/1 sont presque à égalité en conditions
+habituelles. Les poids égaux résistent mieux à la perte des visites,
+tandis que les poids 2/1 limitent la baisse en l'absence d'historique
+médicamenteux.
+
+Une variante exploratoire donne le même poids aux deux modèles si
+l'historique médicamenteux contient au moins une ligne et utilise CatBoost
+seul sinon. Elle atteint 0,64731 sur le registre. Son gain de 0,00170 sur
+l'ensemble 2/1 reste incertain, avec un intervalle bootstrap à 95\,\%
+de \(-0{,}00124\) à \(+0{,}00486\).
+
+La présence d'un dossier peut aussi refléter les pratiques de recueil.
+Un masquage artificiel ne mesure pas la performance dans un essai clinique.
+\clearpage
+
+\section{Quelle incertitude sur le gain ?}
+\label{sec:incertitude}
+
+L'ensemble 2/1 dépasse CatBoost à chaque répétition. La figure~\ref{fig:plidetail}
+détaille les écarts entre les deux modèles. Chaque case compare leurs
+prédictions sur les mêmes patients.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node[anchor=west] at (0,4.14) {Rép.};
+  \foreach \i in {1,...,5}{
+    \node at (2.12*\i+.11,4.14) {Pli \i};
+    \node at (.49,4.14-.76*\i) {\i};
+  }
+  \foreach \r/\f/\fond/\gain in {
+    1/1/vert!13/{+0,00172},
+    1/2/vert!9/{+0,00069},
+    1/3/vert!33/{+0,00669},
+    1/4/vert!20/{+0,00336},
+    1/5/vert!27/{+0,00515},
+    2/1/vert!14/{+0,00197},
+    2/2/vert!23/{+0,00423},
+    2/3/vert!29/{+0,00568},
+    2/4/vert!36/{+0,00753},
+    2/5/vert!10/{+0,00100},
+    3/1/vert!36/{+0,00735},
+    3/2/vert!7/{+0,00018},
+    3/3/vert!27/{+0,00529},
+    3/4/vert!27/{+0,00528},
+    3/5/vert!52/{+0,01134},
+    4/1/vert!54/{+0,01174},
+    4/2/vert!20/{+0,00339},
+    4/3/vert!20/{+0,00337},
+    4/4/vert!34/{+0,00680},
+    4/5/vert!17/{+0,00266},
+    5/1/vert!23/{+0,00415},
+    5/2/vert!14/{+0,00192},
+    5/3/ocre!21/{$-$0,00078},
+    5/4/vert!22/{+0,00406},
+    5/5/vert!35/{+0,00722}}{
+    \pgfmathsetmacro{\x}{2.12*\f+.11}
+    \pgfmathsetmacro{\y}{4.14-.76*\r}
+    \fill[\fond] (\x-1.024,\y-.35) rectangle (\x+1.024,\y+.35);
+    \node at (\x,\y) {\gain};
+  }
+\end{tikzpicture}
+\caption{Différences de C-index entre le mélange 2/1 et CatBoost. Le vert
+indique un gain, l'orange une perte. La composition de chaque pli varie
+d'une répétition à l'autre.}
+\label{fig:plidetail}
+\end{figure}
+
+Le gain va de \(-0{,}00078\) à \(+0{,}01174\). Traiter ces 25 plis
+comme des essais indépendants surestimerait la précision du résultat.
+Pour tenir compte des observations répétées, on tire les patients avec
+remise. Dans chaque tirage, un patient reçoit la même multiplicité pour
+tous les modèles et les cinq répétitions. Chaque paire est pondérée par
+le produit des deux multiplicités.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \node[anchor=west] at (0,3.54) {Comparaison};
+  \node at (7.10,3.54) {Écart de C-index};
+  \node[anchor=east] at (11.8,3.54) {Moyenne};
+  \foreach \x/\l in {4.94/0,6.17/{0,005},7.4/{0,010},8.63/{0,015},9.86/{0,020}}{
+    \draw[black!14] (\x,.53) -- (\x,3.14);
+    \node[below,font=\footnotesize] at (\x,.49) {\l};
+  }
+  \draw[black!65,densely dashed] (4.94,.53) -- (4.94,3.14);
+  \foreach \i/\nom/\lo/\est/\hi/\delta in {
+    1/{2/1 contre AFT}/1.070/9.689/19.560/{+0,00969},
+    2/{2/1 contre CatBoost}/-0.020/4.480/8.850/{+0,00448},
+    3/{Adaptatif contre 2/1}/-1.240/1.699/4.860/{+0,00170}}{
+    \pgfmathsetmacro{\y}{3.52-.84*\i}
+    \node[anchor=west] at (0,\y) {\nom};
+    \draw[bleu,thick,|-|] ({4.94+.246*\lo},\y) -- ({4.94+.246*\hi},\y);
+    \fill[bleu] ({4.94+.246*\est},\y) circle (2.5pt);
+    \node[anchor=east] at (11.8,\y) {\delta};
+  }
+\end{tikzpicture}
+\caption{Gain du premier modèle sur le second et intervalle bootstrap
+conditionnel à 95\,\%. Les points indiquent les moyennes observées et
+les extrémités les quantiles à 2,5\,\% et 97,5\,\%.}
+\label{fig:intervalles}
+\end{figure}
+
+Seul l'écart entre le mélange et l'AFT reste positif sur tout
+l'intervalle, de 0,00107 à 0,01956. Face à CatBoost, la borne basse
+de \(-0{,}00002\) est presque confondue avec zéro. Le bootstrap garde
+les prédictions fixes. Il ne couvre ni l'effet d'un nouvel entraînement
+ni celui de la recherche parmi de nombreuses configurations.
+\clearpage
+\section{Discussion et conclusion}
+
+\subsection{Ce qui reste à confirmer}
+
+Parmi les 252 configurations évaluées en validation croisée, les meilleurs
+réglages ont été repérés sur le même registre. La comparaison de dix modèles
+sur deux représentations contrôle les partitions et les hyperparamètres.
+Le budget d'optimisation peut différer selon la famille. Les maxima des
+grilles Coxnet, CatBoost et AFT restent exploratoires. Même en sélection
+imbriquée, les candidats ont été proposés après examen du registre.
+
+Pour CatBoost, le réglage des arbres apporte 0,00155. La synthèse
+de l'historique médicamenteux et le retrait des mesures brutes de J0
+apportent ensuite 0,00672. Ces écarts dépendent de l'ordre des modifications.
+Pour tester le transfert, il faudrait figer cette procédure et mesurer
+la concordance sur une cohorte indépendante, en distinguant les conditions
+de recueil. Aucune utilisation clinique n'a été validée.
+
+\subsection{Reproduire les comparaisons}
+
+Le \href{https://github.com/yannmoussu/breast-cancer-progression-prediction}{dépôt du projet}
+fournit les \href{https://github.com/yannmoussu/breast-cancer-progression-prediction/blob/main/reports/scores.csv}{scores par pli},
+les \href{https://github.com/yannmoussu/breast-cancer-progression-prediction/blob/main/reports/benchmarks.csv}{comparaisons par répétition}
+et le \href{https://github.com/yannmoussu/breast-cancer-progression-prediction/blob/main/reports/validation.md}{protocole détaillé}.
+Les agrégats permettent de retrouver les moyennes et les écarts appariés.
+Le bootstrap exige les prédictions individuelles. Le score public de
+0,69 provient de la troisième soumission, le 25 décembre 2026.
+Le score privé reste inconnu.
+
+\begin{thebibliography}{9}
+
+\bibitem{novartis}
+Novartis et Kaggle.
+\href{https://www.kaggle.com/competitions/novartis-breastcancer}
+{\emph{Novartis -- Breast Cancer Progression Prediction}}.
+Présentation de la compétition et métrique, 2026.
+
+\bibitem{harrell}
+F.~E. Harrell Jr et al.
+\href{https://pubmed.ncbi.nlm.nih.gov/7069920/}
+{Evaluating the yield of medical tests}.
+\emph{JAMA}, 247(18), 2543--2546, 1982.
+
+\bibitem{cox}
+D.~R. Cox.
+\href{https://doi.org/10.1111/j.2517-6161.1972.tb00899.x}
+{Regression Models and Life-Tables}.
+\emph{Journal of the Royal Statistical Society, Series B}, 34(2), 187--202, 1972.
+
+\bibitem{coxnet}
+N. Simon, J. Friedman, T. Hastie et R. Tibshirani.
+\href{https://doi.org/10.18637/jss.v039.i05}
+{Regularization Paths for Cox's Proportional Hazards Model via Coordinate Descent}.
+\emph{Journal of Statistical Software}, 39(5), 1--13, 2011.
+
+\bibitem{varma}
+S. Varma et R. Simon.
+\href{https://doi.org/10.1186/1471-2105-7-91}
+{Bias in error estimation when using cross-validation for model selection}.
+\emph{BMC Bioinformatics}, 7, 91, 2006.
+
+\bibitem{catboost}
+L. Prokhorenkova et al.
+\href{https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}
+{CatBoost: Unbiased boosting with categorical features}.
+\emph{Advances in Neural Information Processing Systems}, 31, 2018.
+
+\end{thebibliography}
 \end{document}

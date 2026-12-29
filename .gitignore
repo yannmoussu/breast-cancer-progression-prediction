@@ -5,6 +5,7 @@
 !/.gitignore
 !/README.md
 !/evaluation.py
+!/visualisations.py
 
 !/tests/
 /tests/*
@@ -15,5 +16,10 @@
 !/reports/rapport.tex
 !/reports/rapport.pdf
 !/reports/comparaison.svg
+!/reports/modeles.svg
+!/reports/reglage.svg
+!/reports/robustesse.svg
+!/reports/coxnet.svg
+!/reports/benchmarks.csv
 !/reports/scores.csv
 !/reports/validation.md

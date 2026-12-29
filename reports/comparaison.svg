@@ -1,75 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 418" width="1056" height="418" role="img" aria-labelledby="titre description">
-  <title id="titre">CatBoost seul et ensemble pondéré sur les cinq répétitions</title>
-  <desc id="description">La moyenne des cinq plis augmente à chaque répétition. Les gains sont de +0,00352, +0,00408, +0,00589, +0,00559, +0,00332. Les répétitions partagent les mêmes patients.</desc>
-  <rect x="1" y="1" width="1054" height="416" rx="18" fill="#f8fafc" stroke="#dce4ec" stroke-width="2"/>
-  <g font-family="Arial, Helvetica, sans-serif" fill="#18324a" font-size="20">
-    <text x="34" y="48" font-size="25" font-weight="bold">C-index sur le registre</text>
-    <circle cx="516" cy="40" r="8" fill="#3956a0" stroke="#f8fafc" stroke-width="2"/>
-    <text x="535" y="47">CatBoost Cox</text>
-    <path d="M727 30l10 10-10 10-10-10Z" fill="#087669" stroke="#f8fafc" stroke-width="2"/>
-    <text x="746" y="47">CatBoost + AFT de Student</text>
-    <path d="M34 75h988" stroke="#d0dbe5"/>
-    <g font-size="17" font-weight="bold" fill="#476074">
-      <text x="34" y="111">Répétition</text>
-      <text x="1016" y="111" text-anchor="end">Gain</text>
-    </g>
-    <path d="M222.0 128v217" stroke="#d4dee8"/>
-    <text x="222.0" y="111" text-anchor="middle" fill="#4a6276" font-size="17">0,636</text>
-    <path d="M377.0 128v217" stroke="#d4dee8"/>
-    <text x="377.0" y="111" text-anchor="middle" fill="#4a6276" font-size="17">0,640</text>
-    <path d="M532.0 128v217" stroke="#d4dee8"/>
-    <text x="532.0" y="111" text-anchor="middle" fill="#4a6276" font-size="17">0,644</text>
-    <path d="M687.0 128v217" stroke="#d4dee8"/>
-    <text x="687.0" y="111" text-anchor="middle" fill="#4a6276" font-size="17">0,648</text>
-    <path d="M842.0 128v217" stroke="#d4dee8"/>
-    <text x="842.0" y="111" text-anchor="middle" fill="#4a6276" font-size="17">0,652</text>
-    <g>
-      <title>Répétition 1 · 0,64065 et 0,64417</title>
-      <text x="34" y="155">1</text>
-      <path d="M222 148h620" stroke="#dce4ed" stroke-dasharray="3 4"/>
-      <path d="M402.35 148H538.78" stroke="#88a8ba" stroke-width="4"/>
-      <circle cx="402.35" cy="148" r="8" fill="#3956a0" stroke="#f8fafc" stroke-width="2"/>
-      <path d="M538.78 138l10 10-10 10-10-10Z" fill="#087669" stroke="#f8fafc" stroke-width="2"/>
-      <text x="1016" y="155" text-anchor="end" fill="#086358" font-weight="bold">+0,00352</text>
-    </g>
-    <g>
-      <title>Répétition 2 · 0,64624 et 0,65033</title>
-      <text x="34" y="199">2</text>
-      <path d="M222 192h620" stroke="#dce4ed" stroke-dasharray="3 4"/>
-      <path d="M618.95 192H777.16" stroke="#88a8ba" stroke-width="4"/>
-      <circle cx="618.95" cy="192" r="8" fill="#3956a0" stroke="#f8fafc" stroke-width="2"/>
-      <path d="M777.16 182l10 10-10 10-10-10Z" fill="#087669" stroke="#f8fafc" stroke-width="2"/>
-      <text x="1016" y="199" text-anchor="end" fill="#086358" font-weight="bold">+0,00408</text>
-    </g>
-    <g>
-      <title>Répétition 3 · 0,63714 et 0,64303</title>
-      <text x="34" y="243">3</text>
-      <path d="M222 236h620" stroke="#dce4ed" stroke-dasharray="3 4"/>
-      <path d="M265.99 236H494.23" stroke="#88a8ba" stroke-width="4"/>
-      <circle cx="265.99" cy="236" r="8" fill="#3956a0" stroke="#f8fafc" stroke-width="2"/>
-      <path d="M494.23 226l10 10-10 10-10-10Z" fill="#087669" stroke="#f8fafc" stroke-width="2"/>
-      <text x="1016" y="243" text-anchor="end" fill="#086358" font-weight="bold">+0,00589</text>
-    </g>
-    <g>
-      <title>Répétition 4 · 0,63929 et 0,64488</title>
-      <text x="34" y="287">4</text>
-      <path d="M222 280h620" stroke="#dce4ed" stroke-dasharray="3 4"/>
-      <path d="M349.59 280H566.24" stroke="#88a8ba" stroke-width="4"/>
-      <circle cx="349.59" cy="280" r="8" fill="#3956a0" stroke="#f8fafc" stroke-width="2"/>
-      <path d="M566.24 270l10 10-10 10-10-10Z" fill="#087669" stroke="#f8fafc" stroke-width="2"/>
-      <text x="1016" y="287" text-anchor="end" fill="#086358" font-weight="bold">+0,00559</text>
-    </g>
-    <g>
-      <title>Répétition 5 · 0,64231 et 0,64563</title>
-      <text x="34" y="331">5</text>
-      <path d="M222 324h620" stroke="#dce4ed" stroke-dasharray="3 4"/>
-      <path d="M466.54 324H595.07" stroke="#88a8ba" stroke-width="4"/>
-      <circle cx="466.54" cy="324" r="8" fill="#3956a0" stroke="#f8fafc" stroke-width="2"/>
-      <path d="M595.07 314l10 10-10 10-10-10Z" fill="#087669" stroke="#f8fafc" stroke-width="2"/>
-      <text x="1016" y="331" text-anchor="end" fill="#086358" font-weight="bold">+0,00332</text>
-    </g>
-    <path d="M34 358h988" stroke="#d0dbe5"/>
-    <text x="34" y="393" fill="#476074" font-size="18">Chaque point représente la moyenne de cinq plis.</text>
-    <text x="1016" y="393" text-anchor="end" fill="#086358" font-weight="bold">Gain moyen  +0,00448</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="395" viewBox="0 0 1056 395" role="img" aria-labelledby="titre description">
+<title id="titre">C-index sur le registre</title>
+<desc id="description">Comparaison par répétition. Chaque répétition réutilise les mêmes patients. Répétition 1, 0,64065 puis 0,64417. Répétition 2, 0,64624 puis 0,65033. Répétition 3, 0,63714 puis 0,64303. Répétition 4, 0,63929 puis 0,64488. Répétition 5, 0,64231 puis 0,64563.</desc>
+<rect x="1" y="1" width="1054" height="393" rx="16" fill="#f8fafc" stroke="#d0dbe5" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34.0" y="47" text-anchor="start" fill="#18324a" font-size="26" font-weight="bold">C-index sur le registre</text>
+<path d="M34 73h988" stroke="#d0dbe5"/>
+<circle cx="488" cy="39" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<text x="506.0" y="46" text-anchor="start" fill="#18324a" font-size="20">CatBoost Cox</text>
+<path d="M731 31h16v16h-16Z" fill="#087669"/>
+<text x="760.0" y="46" text-anchor="start" fill="#18324a" font-size="20">CatBoost + AFT</text>
+<text x="34.0" y="112" text-anchor="start" fill="#476074" font-size="19" font-weight="bold">Répétition</text>
+<text x="1018.0" y="112" text-anchor="end" fill="#476074" font-size="19" font-weight="bold">Écart</text>
+<path d="M282 129v240" stroke="#d0dbe5"/>
+<text x="282.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,636</text>
+<path d="M424 129v240" stroke="#d0dbe5"/>
+<text x="424.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,640</text>
+<path d="M566 129v240" stroke="#d0dbe5"/>
+<text x="566.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,644</text>
+<path d="M708 129v240" stroke="#d0dbe5"/>
+<text x="708.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,648</text>
+<path d="M850 129v240" stroke="#d0dbe5"/>
+<text x="850.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,652</text>
+<text x="34.0" y="160" text-anchor="start" fill="#18324a" font-size="21">Répétition 1</text>
+<path d="M447.2 153H572.2" stroke="#8195a6" stroke-width="3"/>
+<circle cx="447.2" cy="153" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M564.2 145h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="160" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00352</text>
+<text x="34.0" y="208" text-anchor="start" fill="#18324a" font-size="21">Répétition 2</text>
+<path d="M645.7 201H790.6" stroke="#8195a6" stroke-width="3"/>
+<circle cx="645.7" cy="201" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M782.6 193h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="208" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00408</text>
+<text x="34.0" y="256" text-anchor="start" fill="#18324a" font-size="21">Répétition 3</text>
+<path d="M322.3 249H531.4" stroke="#8195a6" stroke-width="3"/>
+<circle cx="322.3" cy="249" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M523.4 241h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="256" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00589</text>
+<text x="34.0" y="304" text-anchor="start" fill="#18324a" font-size="21">Répétition 4</text>
+<path d="M398.9 297H597.4" stroke="#8195a6" stroke-width="3"/>
+<circle cx="398.9" cy="297" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M589.4 289h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="304" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00559</text>
+<text x="34.0" y="352" text-anchor="start" fill="#18324a" font-size="21">Répétition 5</text>
+<path d="M506.0 345H623.8" stroke="#8195a6" stroke-width="3"/>
+<circle cx="506.0" cy="345" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M615.8 337h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="352" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00332</text>
+</g>
 </svg>

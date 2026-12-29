@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="635" viewBox="0 0 1056 635" role="img" aria-labelledby="titre description">
+<title id="titre">Dix modèles de survie</title>
+<desc id="description">Score moyen sur les mêmes 25 plis, par ordre décroissant du score enrichi. AFT de Student, 0,62550 puis 0,63385. CatBoost Cox, 0,62886 puis 0,63285. Cox ridge, 0,62596 puis 0,63200. Boosting de survie, 0,62348 puis 0,63055. Cox elastic net, 0,62504 puis 0,63008. Cox à noyau, 0,62296 puis 0,62722. XGBoost AFT, 0,62034 puis 0,62624. Forêt de survie, 0,62139 puis 0,62545. DeepSurv, 0,60777 puis 0,60584. DeepHit, 0,59938 puis 0,60411.</desc>
+<rect x="1" y="1" width="1054" height="633" rx="16" fill="#f8fafc" stroke="#d0dbe5" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="34.0" y="47" text-anchor="start" fill="#18324a" font-size="26" font-weight="bold">Dix modèles de survie</text>
+<path d="M34 73h988" stroke="#d0dbe5"/>
+<circle cx="488" cy="39" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<text x="506.0" y="46" text-anchor="start" fill="#18324a" font-size="20">V4 · 106 variables</text>
+<path d="M731 31h16v16h-16Z" fill="#087669"/>
+<text x="760.0" y="46" text-anchor="start" fill="#18324a" font-size="20">Jeu enrichi · 102 variables</text>
+<text x="34.0" y="112" text-anchor="start" fill="#476074" font-size="19" font-weight="bold">Modèle</text>
+<text x="1018.0" y="112" text-anchor="end" fill="#476074" font-size="19" font-weight="bold">Écart</text>
+<path d="M282 129v480" stroke="#d0dbe5"/>
+<text x="282.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,600</text>
+<path d="M424 129v480" stroke="#d0dbe5"/>
+<text x="424.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,610</text>
+<path d="M566 129v480" stroke="#d0dbe5"/>
+<text x="566.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,620</text>
+<path d="M708 129v480" stroke="#d0dbe5"/>
+<text x="708.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,630</text>
+<path d="M850 129v480" stroke="#d0dbe5"/>
+<text x="850.0" y="112" text-anchor="middle" fill="#476074" font-size="18">0,640</text>
+<text x="34.0" y="160" text-anchor="start" fill="#18324a" font-size="21">AFT de Student</text>
+<path d="M644.1 153H762.6" stroke="#8195a6" stroke-width="3"/>
+<circle cx="644.1" cy="153" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M754.6 145h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="160" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00834</text>
+<text x="34.0" y="208" text-anchor="start" fill="#18324a" font-size="21">CatBoost Cox</text>
+<path d="M691.8 201H748.5" stroke="#8195a6" stroke-width="3"/>
+<circle cx="691.8" cy="201" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M740.5 193h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="208" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00400</text>
+<text x="34.0" y="256" text-anchor="start" fill="#18324a" font-size="21">Cox ridge</text>
+<path d="M650.6 249H736.4" stroke="#8195a6" stroke-width="3"/>
+<circle cx="650.6" cy="249" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M728.4 241h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="256" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00604</text>
+<text x="34.0" y="304" text-anchor="start" fill="#18324a" font-size="21">Boosting de survie</text>
+<path d="M615.5 297H715.8" stroke="#8195a6" stroke-width="3"/>
+<circle cx="615.5" cy="297" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M707.8 289h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="304" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00707</text>
+<text x="34.0" y="352" text-anchor="start" fill="#18324a" font-size="21">Cox elastic net</text>
+<path d="M637.6 345H709.2" stroke="#8195a6" stroke-width="3"/>
+<circle cx="637.6" cy="345" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M701.2 337h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="352" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00504</text>
+<text x="34.0" y="400" text-anchor="start" fill="#18324a" font-size="21">Cox à noyau</text>
+<path d="M608.0 393H668.6" stroke="#8195a6" stroke-width="3"/>
+<circle cx="608.0" cy="393" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M660.6 385h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="400" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00426</text>
+<text x="34.0" y="448" text-anchor="start" fill="#18324a" font-size="21">XGBoost AFT</text>
+<path d="M570.8 441H654.7" stroke="#8195a6" stroke-width="3"/>
+<circle cx="570.8" cy="441" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M646.7 433h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="448" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00591</text>
+<text x="34.0" y="496" text-anchor="start" fill="#18324a" font-size="21">Forêt de survie</text>
+<path d="M585.7 489H643.4" stroke="#8195a6" stroke-width="3"/>
+<circle cx="585.7" cy="489" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M635.4 481h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="496" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00406</text>
+<text x="34.0" y="544" text-anchor="start" fill="#18324a" font-size="21">DeepSurv</text>
+<path d="M392.4 537H364.9" stroke="#8195a6" stroke-width="3"/>
+<circle cx="392.4" cy="537" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M356.9 529h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="544" text-anchor="end" fill="#a14e1f" font-size="21" font-weight="bold">−0,00194</text>
+<text x="34.0" y="592" text-anchor="start" fill="#18324a" font-size="21">DeepHit</text>
+<path d="M273.2 585H340.3" stroke="#8195a6" stroke-width="3"/>
+<circle cx="273.2" cy="585" r="7" stroke="#3956a0" stroke-width="3" fill="white"/>
+<path d="M332.3 577h16v16h-16Z" fill="#087669"/>
+<text x="1018.0" y="592" text-anchor="end" fill="#087669" font-size="21" font-weight="bold">+0,00472</text>
+</g>
+</svg>
