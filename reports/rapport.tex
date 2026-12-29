@@ -1,11 +1,12 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
+% Computer Modern par défaut, avec l'encodage T1 pour le français.
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
 \usepackage[margin=2.35cm,top=2.15cm,bottom=2.25cm,footskip=1.05cm]{geometry}
-\usepackage{amsmath,newtxtext,newtxmath}
-\usepackage{microtype,booktabs,tabularx,titlesec,fancyhdr,tikz}
+\usepackage{amsmath}
+\usepackage{microtype,booktabs,titlesec,titletoc,fancyhdr,tikz}
 \usepackage{hyperref}
 
 \definecolor{encre}{HTML}{18324A}
@@ -18,7 +19,7 @@
   pdfsubject={Risque de progression ou de décès après 99 jours de suivi},
   pdfauthor={Yann MOUSSU},
   pdflang={fr-FR},
-  colorlinks=true,linkcolor=vert,urlcolor=vert,citecolor=vert
+  colorlinks=true,linktoc=all,linkcolor=encre,urlcolor=vert,citecolor=vert
 }
 \newcommand{\projet}{https://github.com/yannmoussu/breast-cancer-progression-prediction}
 \newcommand{\concours}{https://www.kaggle.com/competitions/novartis-breastcancer}
@@ -26,49 +27,76 @@
 \newcommand{\gain}[1]{\ensuremath{+0{,}#1}}
 \newcommand{\sujet}[1]{\textbf{\textcolor{encre}{#1}}}
 \setlength{\parindent}{0pt}
-\linespread{1.105}
+\linespread{1.10}
 \setlength{\parskip}{6pt}
 \setlength{\emergencystretch}{1em}
 \renewcommand{\arraystretch}{1.23}
-\renewcommand{\abstractname}{Résumé}
-\titleformat{\section}{\normalfont\large\sffamily\bfseries\color{encre}}
+\titlecontents{section}[2em]
+  {\addvspace{1.25\baselineskip}\large}
+  {\contentslabel{2em}}{}
+  {\hspace{.8em}\titlerule*[.8em]{.}\hspace{.8em}\contentspage}
+\titlecontents{subsection}[4.8em]
+  {\addvspace{.36\baselineskip}}
+  {\contentslabel{2.8em}}{}
+  {\hspace{.8em}\titlerule*[.8em]{.}\hspace{.8em}\contentspage}
+\titleformat{\subsection}{\normalfont\bfseries\color{encre}}
+  {\textcolor{vert}{\thesubsection}}{.65em}{}
+\titlespacing*{\subsection}{0pt}{17pt}{4pt}
+\titleformat{\section}{\normalfont\large\bfseries\color{encre}}
   {\textcolor{vert}{\thesection}}{.65em}{}
 \titlespacing*{\section}{0pt}{15pt}{5pt}
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{.35pt}
-\fancyfoot[L]{\small\sffamily\color{gris}Yann MOUSSU\quad · \quad Analyse de survie dans le cancer du sein}
-\fancyfoot[R]{\small\sffamily\color{gris}\thepage}
+\fancyfoot[L]{\small\color{gris}Yann MOUSSU\quad · \quad Analyse de survie dans le cancer du sein}
+\fancyfoot[R]{\small\color{gris}\thepage}
 \raggedbottom
 
 \title{\textbf{\color{encre}Analyse de survie dans le cancer du sein}\\[.35em]
-  \Large Risque de progression ou de décès après 99 jours de suivi}
+  \large Risque de progression ou de décès après 99 jours de suivi}
 \author{Yann MOUSSU}
-\date{}
+\date{Décembre 2026}
 
 \begin{document}
+\renewcommand{\abstractname}{\large Résumé}
+\renewcommand{\contentsname}{Plan}
+\thispagestyle{empty}
+\pdfbookmark[1]{Résumé}{resume}
+\vspace*{\stretch{2}}
 \makeatletter
 \begin{center}
-  {\huge\@title\par}
-  \vspace{.45em}
+  {\LARGE\@title\par}
+  \vspace{1.1em}
   {\large\@author\par}
-  {\small\sffamily\color{gris}Décembre 2026\par}
+  {\normalsize\color{gris}\@date\par}
 \end{center}
 \makeatother
 
+\vspace{2.4em}
 \begin{abstract}
-Après 99 jours sans événement, quels patients connaîtront le plus tôt une
+\large\hyphenpenalty=5000
+\noindent Après 99 jours sans événement, quels patients connaîtront le plus tôt une
 progression ou un décès ? Cette étude combine deux approches sur un registre
 de 1\,146 patients. CatBoost apprend un score de risque à l'aide d'arbres
-de décision. Un modèle à temps accéléré estime le temps résiduel avant l'événement. Leur
-combinaison par les rangs atteint un indice de concordance de \score{64561}
+de décision. Un modèle à temps accéléré estime le temps résiduel
+avant l'événement.
+
+Leur combinaison par les rangs atteint un indice de concordance de \score{64561}
 en validation croisée, contre \score{64113} pour les arbres seuls. Le gain
 apparaît dans les cinq répétitions, mais son intervalle de confiance
 inclut zéro. L'absence d'historique médicamenteux fragilise le classement.
 Le transfert à un essai clinique reste à évaluer séparément.
 \end{abstract}
+\vspace*{\stretch{3}}
 
+\clearpage
+\pdfbookmark[1]{Plan}{plan}
+\vspace*{\stretch{2}}
+\tableofcontents
+\vspace*{\stretch{3}}
+
+\clearpage
 \section{Population et objectif}
 
 La compétition \href{\concours}{Novartis -- Breast Cancer Progression Prediction}
@@ -104,7 +132,7 @@ qu'aucun score public distinct n'est disponible pour ce modèle.\par}
 \sujet{Deux populations.} Kaggle accorde le même poids au registre et à un essai
 clinique absent de l'entraînement. Le score public de \score{69} obtenu par la
 troisième soumission ne permet donc pas d'isoler la performance sur l'essai.
-\newpage
+
 \section{Comparer des durées censurées}
 
 Considérons trois dossiers fictifs. Le premier patient présente une progression
@@ -126,6 +154,7 @@ Une paire est concordante si le patient dont l'événement arrive en premier
 reçoit le score de risque le plus élevé. Chaque comparaison a lieu au sein
 d'une même étude. Le calcul local porte exclusivement sur le registre.
 
+\clearpage
 \section{De huit tables de suivi à deux scores complémentaires}
 
 Les mesures cliniques, les questionnaires et les antécédents de traitement
@@ -135,29 +164,38 @@ la récence des traitements, les détériorations observées et la durée du sui
 L'identifiant sert aux jointures et au contrôle de l'unicité des dossiers.
 Les variables à prédire et les dates postérieures à J99 sont exclues des entrées.
 
-\sujet{Modèle de référence.} Une régression de
+\subsection{Modèle de référence}
+Une régression de
 \href{https://doi.org/10.1111/j.2517-6161.1972.tb00899.x}{Cox}
 avec pénalité quadratique fournit un score linéaire de log-risque relatif.
+
 Sur la même population à J99, les variables initiales et les antécédents
 donnent \score{62795}. Ajouter les effets indésirables, les modifications de
 dose et les traitements concomitants porte le score à \score{62890}.
 Le gain de \gain{00095} n'apparaît que dans trois répétitions sur cinq.
 
-\sujet{CatBoost Cox.} Des arbres de faible profondeur apprennent des relations
+\subsection{CatBoost Cox}
+Des arbres de faible profondeur apprennent des relations
 non linéaires entre les variables. L'objectif de Cox compare chaque événement
-aux patients qui sont encore à risque au même instant. Le modèle retenu
-comporte 170 arbres de profondeur deux, avec un taux d'apprentissage de \score{04}.
+aux patients qui sont encore à risque au même instant.
 
-\sujet{Temps accéléré (AFT).} Le second modèle décrit le logarithme du temps
+Le modèle retenu comporte 170 arbres de profondeur deux, avec un taux d'apprentissage de \score{04}.
+
+\subsection{Temps accéléré (AFT)}
+Le second modèle décrit le logarithme du temps
 résiduel \(T-99\) par une fonction linéaire des variables et une erreur suivant
-une loi de Student à deux degrés de liberté. Un événement contribue par la densité
-au temps observé et une censure par la probabilité de dépasser cette durée.
+une loi de Student à deux degrés de liberté.
+
+Un événement contribue par la densité au temps observé et une censure par
+la probabilité de dépasser cette durée.
 Le signe de la prédiction est inversé pour qu'un score élevé indique un temps court.
 
-\sujet{Combinaison.} Les deux scores ont des échelles différentes. Dans chaque
+\subsection{Combinaison}
+Les deux scores ont des échelles différentes. Dans chaque
 pli de validation, on les convertit en rangs croissants, en attribuant aux
-ex æquo leur rang moyen. La prédiction finale applique la même opération
-séparément dans chaque étude du test. Le score de classement du patient \(i\) vaut
+ex æquo leur rang moyen.
+
+La prédiction finale applique la même opération séparément dans chaque étude du test. Le score de classement du patient \(i\) vaut
 \[
   S_i = 2\,\operatorname{rang}(r_{i,\mathrm{CatBoost}})
       + \operatorname{rang}(r_{i,\mathrm{AFT}}).
@@ -174,7 +212,7 @@ sur la partie apprentissage du pli. Chaque point ci-dessous donne la moyenne
 arithmétique des cinq C-index de validation d'une répétition.
 
 \begin{center}
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
   \fill[bleu] (0.25,3.54) circle (2.6pt);
   \node[anchor=west] at (.48,3.54) {CatBoost Cox};
   \fill[vert] (4.38,3.54) ++(0,.12) -- ++(.12,-.12) -- ++(-.12,-.12) -- ++(-.12,.12) -- cycle;
@@ -246,7 +284,7 @@ sur une autre cohorte.
 La prochaine évaluation devrait mesurer sa concordance dans une cohorte indépendante
 et vérifier sa sensibilité au mode de recueil des traitements antérieurs.
 
-{\small\sffamily\color{gris}\href{\projet}{Dépôt du projet}\quad · \quad
+{\small\color{gris}\href{\projet}{Dépôt du projet}\quad · \quad
 \href{\projet/blob/main/reports/scores.csv}{Scores par pli}\quad · \quad
 \href{\projet/blob/main/reports/validation.md}{Protocole de validation}\par}
 \end{document}

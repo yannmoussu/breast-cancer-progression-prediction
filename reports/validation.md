@@ -51,7 +51,7 @@ La commande `python3 evaluation.py` reproduit les comparaisons à partir des C-i
 
 ## Compiler le rapport
 
-La compilation s’effectue depuis la racine du dépôt avec une distribution TeX Live comprenant le français, NewTX, TikZ et `latexmk`.
+La compilation s’effectue depuis la racine du dépôt avec TeX Live, les modules de français, `titlesec`, `titletoc`, TikZ et `latexmk`. Le rapport utilise la police par défaut de LaTeX, Computer Modern.
 
 ```bash
 latexmk -pdf -halt-on-error -outdir=reports reports/rapport.tex
