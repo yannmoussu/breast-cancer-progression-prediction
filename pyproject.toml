@@ -1,9 +1,0 @@
-[project]
-name = "novartis-pfs"
-version = "0.1.0"
-requires-python = ">=3.12,<3.13"
-dependencies = [
-  "numpy>=1.26,<2.3", "scipy>=1.13,<1.17", "pandas>=2.2,<3", "scikit-learn>=1.6,<1.8",
-  "lifelines>=0.30", "matplotlib", "seaborn", "threadpoolctl", "nbformat", "ipykernel", "nbclient",
-  "optuna", "scikit-survival", "catboost", "xgboost", "torch", "pycox", "umap-learn",
-]
